@@ -3,7 +3,7 @@
     "name": "Issue Turin",
     "description": "A graphic magazine from Turin. One theme per issue.",
     "email": "",
-    "instagram": "",
+    "instagram": "https://www.instagram.com/issue.turin?evlk=MTM3YWVjZnF4MWk0Ng%3D%3D&utm_source=qr",
     "tiktok": "",
     "formEndpoint": "",
     "menu": {
@@ -102,5 +102,5 @@
     "creditsTitle": "Credits",
     "credits": "Works in the magazine belong to the people who made them and are credited on their pages.\n\nTypefaces: Anybody by Tyler Finck and Familjen Grotesk by Familjen STHLM, both under the SIL Open Font License.\n\nThe 3D book is built with three.js (MIT) and PDF.js by Mozilla (Apache 2.0)."
   },
-  "saved": "2026-12-28T16:27:18.365Z"
+  "saved": "2026-12-28T18:07:00.003Z"
 }
