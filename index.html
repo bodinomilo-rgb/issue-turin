@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Issue Turin</title>
+<meta name="claude:search" content="Website of Issue Turin, a free digital graphic and art magazine about Turin with one theme per issue. Visitors flip through the magazine as a 3D book, see the countdown to Issue 01 Day One, apply to make two pages, and contact the magazine as partners. Bold stretched type in black, cream and red.">
+<meta name="description" content="A graphic magazine from Turin. One theme per issue.">
+<meta property="og:title" content="Issue Turin">
+<meta property="og:description" content="Turin has an issue. A graphic magazine from Turin, one theme per issue.">
+<meta name="theme-color" content="#e8331c">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header>
+  <a class="mark" href="#home">Issue Turin</a>
+  <nav aria-label="Main">
+    <a href="#join">Join</a>
+    <a href="#issues">Issues</a>
+    <a href="#about">About</a>
+    <a href="#partners">Partners</a>
+  </nav>
+</header>
+
+<main id="main" tabindex="-1">
+
+<!-- HOME -->
+<div class="view" data-view="home">
+  <section class="hero red">
+    <div class="words">
+      <h1 class="fit" aria-label="Turin has an issue."><span aria-hidden="true">Turin</span><span aria-hidden="true">has an</span><span aria-hidden="true">issue.</span></h1>
+      <p class="bio">A graphic magazine from Turin. One theme per issue.</p>
+      <p class="actions"><a class="btn" href="#join">Join</a> <a class="btn line" data-link="instagram">Instagram</a></p>
+    </div>
+    <div class="slot" data-slot="home"></div>
+  </section>
+
+  <section class="black count">
+    <p class="big" data-countdown></p>
+    <p><a href="#issues">Issue 01, Day One</a></p>
+  </section>
+
+  <section class="cream two">
+    <h2>Every day is a new beginning, but today is the first.</h2>
+    <div>
+      <p>The theme of Issue 01 is the new beginning. Around fifteen artists each get a double page to answer it.</p>
+      <p>Around them: places, events, a studio visit and the spaces that work with us. 48 pages, in English, free to read and download.</p>
+      <p><a href="#about">About the magazine</a></p>
+    </div>
+  </section>
+
+  <section class="red two">
+    <h2>Make two pages about yours.</h2>
+    <div>
+      <p>Finished pages are due by <b data-date="pagesDue"></b>.</p>
+      <p><a class="btn" href="#join">Join</a></p>
+    </div>
+  </section>
+</div>
+
+<!-- JOIN -->
+<div class="view" data-view="join">
+  <section class="red title">
+    <h1>Every day is a new beginning. Make two pages about yours.</h1>
+  </section>
+  <section class="cream two">
+    <div>
+      <h2>How it works</h2>
+      <dl>
+        <dt>What you make</dt><dd>One double page on the theme of Issue 01, the new beginning. Any discipline that works on a page.</dd>
+        <dt>Page size</dt><dd data-text="pageSize" data-missing="Page size and file format to confirm"></dd>
+        <dt>Pages due</dt><dd data-date="pagesDue"></dd>
+        <dt>Planned release</dt><dd data-date="release"></dd>
+        <dt>Money</dt><dd>Nobody pays to be published. For the first months nobody is paid either, including the people who make the magazine.</dd>
+      </dl>
+    </div>
+    <form id="join-form" novalidate>
+      <h2>Tell us who you are</h2>
+      <label for="f-name">Name</label>
+      <input id="f-name" name="name" autocomplete="name" required>
+      <label for="f-email">Email</label>
+      <input id="f-email" name="email" type="email" autocomplete="email" required>
+      <label for="f-link">Profile or portfolio link</label>
+      <input id="f-link" name="portfolio" inputmode="url" autocapitalize="off" required>
+      <label for="f-disc">Discipline</label>
+      <input id="f-disc" name="discipline" placeholder="Drawing, photography, type" required>
+      <label class="check" for="f-ok"><input id="f-ok" name="privacy_consent" type="checkbox" value="yes" required>
+        <span>I agree that Issue Turin uses these details to reply to me about the magazine, as described in the <a href="#privacy">privacy note</a>.</span></label>
+      <button class="btn">Send application</button>
+      <p class="status" role="status"></p>
+    </form>
+  </section>
+</div>
+
+<!-- ISSUES -->
+<div class="view" data-view="issues">
+  <section class="reader red">
+    <div class="rhead">
+      <h1 data-issue-title>Issue 01, Day One</h1>
+      <p data-issue-note></p>
+    </div>
+    <div class="slot" data-slot="issues"></div>
+    <p class="picker" data-picker hidden></p>
+  </section>
+  <section class="black count">
+    <p class="big" data-countdown></p>
+    <p data-issue-line>Every day is a new beginning, but today is the first.</p>
+  </section>
+</div>
+
+<!-- ABOUT -->
+<div class="view" data-view="about">
+  <section class="black title">
+    <h1>A graphic magazine from Turin. One theme per issue.</h1>
+  </section>
+  <section class="cream two">
+    <div>
+      <h2>The idea</h2>
+      <p>Issue Turin is a graphic and art magazine about Turin. It is digital, free and written in English.</p>
+      <p>Each issue takes one theme and hands it to the people who make things here: about fifteen of them, a double page each. The rest goes to places, events, a studio visit and partner spaces.</p>
+      <p>The first issue is called Day One. Its theme is the new beginning.</p>
+    </div>
+    <div>
+      <h2>The curator</h2>
+      <p>Milo founded Issue Turin and curates it. He is an artist who works in sculpture and drawing, and a student at IAAD.</p>
+      <p><a class="btn" href="#join">Join</a></p>
+    </div>
+  </section>
+</div>
+
+<!-- PARTNERS -->
+<div class="view" data-view="partners">
+  <section class="red title">
+    <h1>Help us make it, without spending money.</h1>
+  </section>
+  <section class="cream two">
+    <div>
+      <h2>What helps</h2>
+      <dl>
+        <dt>Printing</dt><dd>Proofs, posters or a small run of copies.</dd>
+        <dt>Space</dt><dd>A room for a launch, a meeting or a studio visit.</dd>
+        <dt>Materials</dt><dd>Paper, ink, tools and anything artists can work with.</dd>
+      </dl>
+      <p>Spaces that work with us appear in the partner pages of the issue.</p>
+    </div>
+    <div>
+      <h2>Write to us</h2>
+      <p class="mail"><a data-link="email">Email</a></p>
+      <p>Say who you are, where you are in Turin and what you could offer.</p>
+      <p><a data-link="instagram">Instagram</a><br><a data-link="tiktok">TikTok</a></p>
+    </div>
+  </section>
+</div>
+
+<!-- PRIVACY -->
+<div class="view" data-view="privacy">
+  <section class="black title"><h1>Privacy and credits</h1></section>
+  <section class="cream two">
+    <div>
+      <h2>Privacy</h2>
+      <p>Milo, founder of Issue Turin, is responsible for the data you send. Contact: <a data-link="email">Email</a>.</p>
+      <p><b>What we collect.</b> Only what you type in the Join form: name, email, profile or portfolio link, and discipline.</p>
+      <p><b>Why.</b> To answer you and to put the issue together. We ask for your consent, and you can withdraw it at any time.</p>
+      <p><b>How long.</b> <span class="missing">[How long applications are kept: to confirm]</span></p>
+      <p><b>Who else sees it.</b> <span data-form-service></span> The site is hosted on GitHub Pages, which may record visitors' IP addresses for security.</p>
+      <p><b>Cookies.</b> This site sets no cookies and uses no analytics.</p>
+      <p><b>Your rights.</b> You can ask to see, correct or delete your data by writing to us. You can also complain to the Italian data protection authority, the Garante per la protezione dei dati personali.</p>
+    </div>
+    <div>
+      <h2>Credits</h2>
+      <p>Works in the magazine belong to the people who made them and are credited on their pages.</p>
+      <p>Typefaces: Anybody by Tyler Finck and Familjen Grotesk by Familjen STHLM, both under the SIL Open Font License.</p>
+      <p>The 3D book is built with three.js (MIT) and PDF.js by Mozilla (Apache 2.0).</p>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer class="black">
+  <p class="mark">Issue Turin</p>
+  <p><a data-link="email">Email</a><br><a data-link="instagram">Instagram</a><br><a data-link="tiktok">TikTok</a></p>
+  <p><a href="#privacy">Privacy and credits</a></p>
+</footer>
+
+<!-- The book: one element, moved between Home and Issues -->
+<template id="book-ui">
+  <div class="book" role="group" aria-label="Magazine reader">
+    <div class="stage" tabindex="0" aria-label="Magazine. Use the left and right arrow keys to turn pages."><p class="load" role="status">Loading the magazine</p></div>
+    <div class="plain" hidden tabindex="0" aria-label="Magazine pages"></div>
+    <div class="bar">
+      <button data-do="prev" aria-label="Previous page"><svg viewBox="0 0 24 24"><path d="M15 4 7 12l8 8"/></svg></button>
+      <output aria-live="polite"></output>
+      <button data-do="next" aria-label="Next page"><svg viewBox="0 0 24 24"><path d="m9 4 8 8-8 8"/></svg></button>
+      <input class="more" type="range" min="1" value="1" aria-label="Go to page">
+      <button class="more" data-do="out" aria-label="Zoom out"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+      <button class="more" data-do="in" aria-label="Zoom in"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
+      <button class="more" data-do="full" aria-label="Full screen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
+      <button class="more text" data-do="plain">Simple view</button>
+      <a class="more text" data-do="download" download>Download PDF</a>
+    </div>
+  </div>
+</template>
+
+<script src="config.js"></script>
+<script type="module" src="js/site.js"></script>
+</body>
+</html>
