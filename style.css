@@ -88,6 +88,8 @@ footer p{margin:0;line-height:2}
   .fit{font-size:clamp(92px,33vw,200px)}
   .two,footer{grid-template-columns:minmax(0,1fr)}
   .bar input{order:9;flex-basis:100%}
+  .bar .text{padding:0 8px}
+  [data-slot=issues] .book:not(.one,.max,:fullscreen) .stage{height:clamp(300px,92vw,68svh);margin-inline:calc(var(--pad)*-1)}
   header{padding-block:12px 2px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}

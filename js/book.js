@@ -345,7 +345,7 @@ export class Book {
   pagePx() { return this.unitPx || 400; }
   resize() {
     const w = this.el.clientWidth, h = this.el.clientHeight; if (!w || !h) return;
-    const single = w < 640 && !this.hero || w < 420;
+    const single = !!this.onePage && !this.hero;   // two pages side by side unless the reader asks for one
     this.gl.setPixelRatio(Math.min(devicePixelRatio, 2)); this.gl.setSize(w, h, false);
     this.cam.aspect = w / h;
     if (single !== this.single) { this.single = single; if (this.source) { this.go(this.page, true); this.shift = this.goalShift(); } }

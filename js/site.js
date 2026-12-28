@@ -111,7 +111,7 @@ let watch;
 function showPlain(forced) {
   isPlain = true; stage.hidden = true; plain.hidden = false; plain.replaceChildren(); watch?.disconnect();
   btn('plain').textContent = '3D view'; btn('plain').hidden = !!forced;
-  btn('in').hidden = btn('out').hidden = true;
+  btn('in').hidden = btn('out').hidden = btn('one').hidden = true;
   plain.style.setProperty('--ar', source.ratio);
   const src = source;
   watch = new IntersectionObserver(es => es.forEach(async e => {
@@ -136,10 +136,15 @@ const act = {
     if (box.classList.contains('max')) return box.classList.remove('max');
     try { await box.requestFullscreen(); } catch { box.classList.add('max'); }   // iPhone has no real full screen
   },
+  one() {
+    if (!book) return;
+    book.onePage = !book.onePage; box.classList.toggle('one', book.onePage);
+    btn('one').textContent = book.onePage ? 'Two pages' : 'One page'; book.resize(); book.tell();
+  },
   plain() {
     if (!source) return;
     if (!isPlain) return showPlain();
-    isPlain = false; plain.hidden = true; stage.hidden = false; btn('plain').textContent = 'Simple view'; btn('in').hidden = btn('out').hidden = false;
+    isPlain = false; plain.hidden = true; stage.hidden = false; btn('plain').textContent = 'Simple view'; btn('in').hidden = btn('out').hidden = btn('one').hidden = false;
     if (book) { book.resize(); book.tell(); }
   }
 };
