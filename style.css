@@ -18,7 +18,8 @@ h2{font-size:clamp(28px,3.6vw,52px);font-stretch:85%;margin-bottom:.6em}
 .skip{position:absolute;left:-999px}.skip:focus{left:0;top:0;padding:12px;background:#000;color:var(--cream);z-index:9}
 
 header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 24px;padding:10px var(--pad);background:var(--black);color:var(--cream)}
-.mark{font:900 22px/1 var(--head);font-stretch:130%;text-decoration:none}
+.mark{display:flex;align-items:center;gap:14px;font:900 22px/1 var(--head);font-stretch:130%;text-decoration:none}
+.mark img{display:block;width:72px;height:72px}
 nav{display:flex;gap:clamp(14px,2.4vw,32px)}
 nav a{padding:10px 0;text-decoration:none}
 nav a:hover,nav a[aria-current]{text-decoration:underline;text-decoration-thickness:3px}
