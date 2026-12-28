@@ -87,6 +87,15 @@ document.documentElement.classList.remove('wait');
 const h1 = $('.fit');
 function fit(k = 1) {
   const room = h1.clientWidth; if (!room) return;
+  h1.style.fontSize = '';
+  if (getComputedStyle(h1).display === 'flex') {          // on a computer: one line across the page
+    const all = [...h1.children], gap = () => parseFloat(getComputedStyle(h1).columnGap) * (all.length - 1);
+    const wide = () => all.reduce((n, s) => n + s.offsetWidth, gap()), at = v => all.forEach(s => { s.style.transform = ''; s.style.flex = 'none'; s.style.fontStretch = v + '%'; });
+    at(60); if (wide() > room) h1.style.fontSize = parseFloat(getComputedStyle(h1).fontSize) * room / wide() * .99 + 'px';
+    let a = 50, b = 150;
+    for (let i = 0; i < 9; i++) { const m = (a + b) / 2; at(m); wide() > room ? b = m : a = m; }
+    return at(50 + (a - 50) * k);
+  }
   for (const s of h1.children) {
     s.style.transform = '';
     let a = 50, b = 150;
@@ -137,7 +146,7 @@ async function load(issue) {
   if (isPlain) return showPlain();
   try {
     if (!book) {
-      const { Book } = await import('./book.js?v=2');
+      const { Book } = await import('./book.js?v=3');
       book = new Book(stage, { onChange: status });
       book.onLost = () => showPlain(true);
       book.hero = box.closest('[data-slot]')?.dataset.slot === 'home';
