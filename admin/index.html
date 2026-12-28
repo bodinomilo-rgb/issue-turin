@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' blob: https://api.github.com; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; worker-src 'self' blob:; form-action 'none'; base-uri 'none'">
+<title>Issue Turin, modifica il sito</title>
+<link rel="icon" href="../icon.svg">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+<header>
+  <b>Issue Turin</b>
+  <span id="state" role="status"></span>
+  <div id="tools" hidden>
+    <button id="look">Anteprima</button>
+    <button id="save" class="main" disabled>Salva e pubblica</button>
+  </div>
+</header>
+
+<main id="login" hidden>
+  <h1>Entra</h1>
+  <p>Serve la tua chiave GitHub. Senza, nessuno può cambiare il sito, anche se trova questa pagina.</p>
+  <form id="login-form">
+    <input type="text" name="username" value="issue-turin" autocomplete="username" hidden>
+    <label for="key">Chiave</label>
+    <input id="key" type="password" autocomplete="current-password" spellcheck="false" autocapitalize="off" required>
+    <label class="check"><input id="keep" type="checkbox"> <span>Ricordami su questo dispositivo. Solo se è tuo.</span></label>
+    <button class="main">Entra</button>
+    <p id="login-msg" role="alert"></p>
+  </form>
+  <h2>Non hai ancora la chiave?</h2>
+  <ol>
+    <li>Apri <a id="make-key" target="_blank" rel="noopener">questa pagina di GitHub</a>. Nome e permesso sono già scritti.</li>
+    <li>In <b>Repository access</b> scegli <b>Only select repositories</b>, poi <b>issue-turin</b>.</li>
+    <li>In <b>Permissions</b> controlla che ci sia <b>Contents: Read and write</b>.</li>
+    <li>Premi <b>Generate token</b> e copia la chiave. GitHub la mostra una volta sola: salvala nel gestore di password.</li>
+    <li>Incollala qui sopra.</li>
+  </ol>
+  <p>La chiave è come una password: non mandarla a nessuno, nemmeno in chat. Se la perdi, cancellala su GitHub e creane un'altra.</p>
+</main>
+
+<div id="app" hidden>
+  <nav id="tabs" aria-label="Sezioni"></nav>
+  <main id="panel"></main>
+  <footer>
+    <a href="../" target="_blank">Apri il sito</a>
+    <a id="history" target="_blank" rel="noopener">Versioni precedenti</a>
+    <button id="out">Esci</button>
+  </footer>
+</div>
+
+<div id="preview" hidden>
+  <div><b>Anteprima, non ancora salvata</b><button id="close">Chiudi</button></div>
+  <iframe title="Anteprima del sito"></iframe>
+</div>
+<script type="module" src="admin.js"></script>
+</body>
+</html>

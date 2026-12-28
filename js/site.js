@@ -1,35 +1,87 @@
-const C = window.ISSUE_TURIN || {}, issues = C.issues || {};
+// The words, dates and partners come from content.json.
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
-const nice = d => new Date(d + 'T12:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
-const first = Object.keys(issues).sort()[0] || '01', next = issues[first] || {};
+const make = (tag, text, cls) => { const e = document.createElement(tag); if (text) e.textContent = text; if (cls) e.className = cls; return e; };
 
-/* Details from config.js. An empty one shows a dashed placeholder. */
-const missing = (el, text) => { el.classList.add('missing'); el.textContent = `[${text}]`; };
-for (const el of $$('[data-link]')) {
-  const k = el.dataset.link, v = (C[k] || '').trim(), name = { email: 'Email', instagram: 'Instagram', tiktok: 'TikTok' }[k];
-  if (!v) { missing(el, `${name} ${k === 'email' ? 'address' : 'link'} to add`); continue; }
-  el.href = k === 'email' ? 'mailto:' + v : v;
-  if (k === 'email') el.textContent = v;
+/* ?draft=1 is the preview inside /admin/: it shows the changes not saved yet */
+let D;
+try { if (new URLSearchParams(location.search).has('draft')) D = JSON.parse(sessionStorage.getItem('issue-turin-draft')); } catch {}
+D ||= await (await fetch('content.json', { cache: 'no-cache' })).json();
+const S = D.site, list = [...D.issues.list].sort((a, b) => a.number.localeCompare(b.number));
+const nice = d => new Date(d + 'T12:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+const web = u => /^https?:\/\//i.test(u || '') ? u : '';
+const nameOf = i => `Issue ${i.number}${i.title ? ', ' + i.title : ''}`;
+
+/* Which issues already have a PDF. The next one without it gets the countdown. */
+const exists = async url => { try { const r = await fetch(url, { method: 'HEAD', cache: 'no-cache' }); return r.ok && !/html/.test(r.headers.get('content-type') || ''); } catch { return false; } };
+const found = [];
+async function look() {
+  for (let i = 1; i < 100; i++) {
+    const number = String(i).padStart(2, '0'), info = list.find(x => x.number === number), file = `issues/issue-${number}.pdf`;
+    const chosen = D.pdfs?.[number];                       // only in the preview
+    if (chosen) found.push({ number, ...info, url: chosen });
+    else if (chosen !== '' && await exists(file)) found.push({ number, ...info, url: file + (info?.v ? '?v=' + info.v : '') });
+    else if (!info && !list.some(x => +x.number > i)) break;
+  }
 }
-for (const el of $$('[data-text]')) { const v = C[el.dataset.text]; if (v) el.textContent = v; else el.innerHTML = '<span class="missing"></span>', missing(el.firstChild, el.dataset.missing); }
-for (const el of $$('[data-date]')) { const v = next[el.dataset.date]; if (v) el.textContent = nice(v); else missing(el, 'Date to add'); }
-$('[data-form-service]').textContent = C.formEndpoint
-  ? `Applications reach us through a form service (${new URL(C.formEndpoint).hostname}).`
-  : 'Applications reach us by email.';
+await look();
+const next = list.find(i => !found.some(f => f.number === i.number)), focus = next || found.at(-1) || { number: '01' };
+
+/* Text. {email} {due} {release} {form} are filled in; [square brackets] show as a dashed placeholder. */
+const LINKS = { email: 'Email', instagram: 'Instagram', tiktok: 'TikTok' };
+function link(el, k) {
+  const v = k === 'email' ? (S.email || '').trim() : web((S[k] || '').trim());
+  if (!v) { el.classList.add('missing'); el.textContent = `[${LINKS[k]} ${k === 'email' ? 'address' : 'link'} to add]`; return el; }
+  el.href = k === 'email' ? 'mailto:' + v : v; el.textContent = k === 'email' ? v : LINKS[k];
+  return el;
+}
+let formHost = ''; try { formHost = new URL(S.formEndpoint).hostname; } catch {}
+const fill = {
+  email: () => link(make('a'), 'email'),
+  due: () => focus.due ? make('b', nice(focus.due)) : make('span', '[Date to add]', 'missing'),
+  release: () => focus.release ? make('b', nice(focus.release)) : make('span', '[Date to add]', 'missing'),
+  form: () => document.createTextNode(formHost ? `applications reach us through a form service (${formHost}).` : 'applications reach us by email.')
+};
+function rich(el, text) {
+  el.replaceChildren(...String(text ?? '').split(/(\{(?:email|due|release|form)\}|\[[^\]]+\])/).filter(Boolean).map(t =>
+    t[0] === '{' && fill[t.slice(1, -1)] ? fill[t.slice(1, -1)]() : t[0] === '[' && t.endsWith(']') ? make('span', t, 'missing') : t));
+  return el;
+}
+const get = path => path.split('.').reduce((o, k) => o?.[k], D);
+$$('[data-t]').forEach(e => rich(e, get(e.dataset.t)));
+$$('[data-p]').forEach(e => e.replaceChildren(...(get(e.dataset.p) || '').split(/\n\s*\n/).filter(t => t.trim()).map(t => rich(make('p'), t.trim()))));
+$$('[data-list]').forEach(e => e.replaceChildren(...(get(e.dataset.list) || []).flatMap(i => [make('dt', i.label), rich(make('dd'), i.text)])));
+$$('[data-link]').forEach(e => link(e, e.dataset.link));
+$$('[data-next-title]').forEach(e => e.textContent = nameOf(focus));
+$('meta[name=description]').content = S.description;
+for (const [k, v] of Object.entries(S.colors || {})) if (/^#[0-9a-f]{6}$/i.test(v)) document.documentElement.style.setProperty('--' + k, v);
+$('.fit').setAttribute('aria-label', D.home.headline.replace(/\s+/g, ' '));
+$('.fit').replaceChildren(...D.home.headline.split('\n').filter(t => t.trim()).map(t => { const s = make('span', t.trim()); s.setAttribute('aria-hidden', 'true'); return s; }));
+
+/* Partners */
+const crew = (D.partners.list || []).filter(p => p.name);
+$('[data-partners]').hidden = !crew.length;
+$('.partners').replaceChildren(...crew.map(p => {
+  const li = make('li');
+  if (p.logo) { const i = make('img'); i.src = p.logo; i.alt = ''; i.loading = 'lazy'; li.append(i); }
+  const h = make('h3'); if (web(p.link)) { const a = make('a', p.name); a.href = p.link; h.append(a); } else h.textContent = p.name;
+  li.append(h); if (p.text) li.append(rich(make('p'), p.text));
+  return li;
+}));
 
 /* Countdown */
-let published = false;
 function tick() {
-  let text = 'Issue 01 is on its way.';
-  if (next.release) {
-    const left = new Date(next.release + 'T00:00:00+01:00') - Date.now();
+  let text = `${focus.title || 'Issue ' + focus.number} is on its way.`;
+  if (!next && found.length) text = `${focus.title || 'Issue ' + focus.number} is out.`;
+  else if (focus.release) {
+    const left = new Date(focus.release + 'T00:00:00+01:00') - Date.now();
     const m = Math.floor(left / 6e4), d = Math.floor(m / 1440), h = Math.floor(m / 60) % 24;
     const n = (v, w) => `${v} ${w}${v === 1 ? '' : 's'}`;
-    text = published ? `${next.title} is out.` : left > 0 ? `${n(d, 'day')}, ${n(h, 'hour')} and ${n(m % 60, 'minute')} to ${next.title}.` : `${next.title} is nearly here.`;
+    text = left > 0 ? `${n(d, 'day')}, ${n(h, 'hour')} and ${n(m % 60, 'minute')} to ${focus.title || 'Issue ' + focus.number}.` : `${focus.title || 'Issue ' + focus.number} is nearly here.`;
   }
   $$('[data-countdown]').forEach(e => { if (e.textContent !== text) e.textContent = text; });
 }
 tick(); setInterval(tick, 5000);
+document.documentElement.classList.remove('wait');
 
 /* Headline: every line is stretched to the same width, using the font's own widths */
 const h1 = $('.fit');
@@ -58,30 +110,21 @@ document.body.append($('#book-ui').content.cloneNode(true));
 const box = $('.book'), stage = $('.stage'), plain = $('.plain'), out = $('output', box), range = $('input', box);
 const btn = n => $(`[data-do=${n}]`, box);
 let book, source, pdf, isPlain = false;
-const found = [];                                        // issues that have a PDF
 
-const exists = async url => { try { const r = await fetch(url, { method: 'HEAD', cache: 'no-cache' }); return r.ok && !/html/.test(r.headers.get('content-type') || ''); } catch { return false; } };
-async function look() {
-  for (let i = 1; i < 100; i++) {
-    const n = String(i).padStart(2, '0'), url = `issues/issue-${n}.pdf`;
-    if (!await exists(url)) break;
-    found.push({ n, url, ...issues[n] });
-  }
-}
 function status({ label, page, last, first, end, zoom }) {
   out.textContent = label; range.max = last; range.value = page;
   btn('prev').disabled = first; btn('next').disabled = end;
   btn('out').disabled = zoom <= 1; btn('in').disabled = zoom >= 4;
 }
 async function load(issue) {
-  const title = `Issue ${issue.n}${issue.title ? ', ' + issue.title : ''}`;
+  const title = nameOf(issue);
   $('[data-issue-title]').textContent = title;
   $('[data-issue-line]').textContent = issue.line || '';
   $('[data-issue-note]').textContent = issue.sample
-    ? `Sample pages, to try the book.${next.release ? ` The real issue is planned for ${nice(next.release)}.` : ''}`
-    : issue.url ? 'Free to read and download.' : `Planned for ${next.release ? nice(next.release) : 'soon'}.`;
+    ? `Sample pages, to try the book.${issue.release ? ` The real issue is planned for ${nice(issue.release)}.` : ''}`
+    : issue.url ? 'Free to read and download.' : issue.release ? `Planned for ${nice(issue.release)}.` : 'Coming soon.';
   const dl = btn('download'); dl.hidden = !issue.url; if (issue.url) dl.href = issue.url;
-  $$('[data-picker] button').forEach(b => b.setAttribute('aria-pressed', b.dataset.n === issue.n));
+  $$('[data-picker] button').forEach(b => b.setAttribute('aria-pressed', b.dataset.n === issue.number));
   try {
     pdf ||= await import('./pdf.js');
     source = issue.url ? await pdf.openPdf(issue.url) : pdf.blankMagazine(title);
@@ -94,13 +137,13 @@ async function load(issue) {
   if (isPlain) return showPlain();
   try {
     if (!book) {
-      const { Book } = await import('./book.js');
+      const { Book } = await import('./book.js?v=2');
       book = new Book(stage, { onChange: status });
       book.onLost = () => showPlain(true);
       book.hero = box.closest('[data-slot]')?.dataset.slot === 'home';
     }
     await document.fonts.load('900 40px Anybody', 'Issue');
-    book.spineText = `Issue Turin  ${issue.n}  ${issue.title || ''}`;
+    book.spineText = `${S.name}  ${issue.number}  ${issue.title || ''}`;
     await book.open(source);
     $('.load')?.remove();
   } catch (e) { console.warn('3D not available, using the simple view', e); showPlain(true); }
@@ -163,7 +206,7 @@ function route(e) {
   if (!$(`[data-view="${CSS.escape(v)}"]`)) v = 'home';
   $$('.view').forEach(s => s.classList.toggle('on', s.dataset.view === v));
   $$('nav a').forEach(a => a.hash === '#' + v ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
-  document.title = v === 'home' ? 'Issue Turin' : `${{ join: 'Join', issues: 'Issues', about: 'About', partners: 'Partners', privacy: 'Privacy and credits' }[v]} | Issue Turin`;
+  document.title = v === 'home' ? S.name : `${S.menu[v] || D.privacy.title} | ${S.name}`;
   const slot = $(`[data-slot="${v}"]`);
   if (slot && box.parentNode !== slot) { box.classList.remove('max'); slot.append(box); if (book) { book.hero = v === 'home'; book.setZoom(1); book.resize(); } }
   if (v === 'home') fit();
@@ -182,26 +225,24 @@ form.addEventListener('submit', async e => {
     return bad[0].focus();
   }
   const data = new FormData(form);
-  if (C.formEndpoint) {
+  if (S.formEndpoint) {
     say.textContent = 'Sending your application.';
     try {
-      const r = await fetch(C.formEndpoint, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
+      const r = await fetch(S.formEndpoint, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
       if (!r.ok) throw r.status;
       form.reset(); say.textContent = 'Application sent. We will reply by email.';
-    } catch { say.textContent = 'The application was not sent. Check your connection and try again' + (C.email ? `, or write to ${C.email}.` : '.'); }
-  } else if (C.email) {
+    } catch { say.textContent = 'The application was not sent. Check your connection and try again' + (S.email ? `, or write to ${S.email}.` : '.'); }
+  } else if (S.email) {
     const body = `Name: ${data.get('name')}\nEmail: ${data.get('email')}\nPortfolio: ${data.get('portfolio')}\nDiscipline: ${data.get('discipline')}\nPrivacy consent: yes`;
-    location.href = `mailto:${C.email}?subject=${encodeURIComponent('Join Issue Turin')}&body=${encodeURIComponent(body)}`;
-    say.textContent = `Your email app opens with the application written. Press send there.\nIf nothing opens, write to ${C.email}.`;
+    location.href = `mailto:${S.email}?subject=${encodeURIComponent('Join ' + S.name)}&body=${encodeURIComponent(body)}`;
+    say.textContent = `Your email app opens with the application written. Press send there.\nIf nothing opens, write to ${S.email}.`;
   } else say.textContent = 'Not sent: this form is not connected yet. [Email address to add]';
 });
 
 /* Start */
-await look();
-published = found.some(f => f.n === first); tick();
 if (found.length > 1) {
   const p = $('[data-picker]'); p.hidden = false;
-  for (const f of [...found].reverse()) { const b = document.createElement('button'); b.className = 'btn'; b.dataset.n = f.n; b.textContent = `Issue ${f.n}${f.title ? ', ' + f.title : ''}`; b.onclick = () => load(f); p.append(b); }
+  for (const f of [...found].reverse()) { const b = make('button', nameOf(f), 'btn'); b.dataset.n = f.number; b.onclick = () => load(f); p.append(b); }
 }
-load(found.at(-1) || { n: first, ...next, sample: !!C.samplePdf, url: C.samplePdf || '' });
+load(found.at(-1) || { ...focus, sample: D.issues.sample, url: D.issues.sample ? 'issues/sample.pdf' : '' });
 window.issueTurinBook = () => book;
