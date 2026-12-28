@@ -2,9 +2,21 @@
   "site": {
     "name": "Issue Turin",
     "description": "A graphic magazine from Turin. One theme per issue.",
-    "email": "", "instagram": "", "tiktok": "", "formEndpoint": "",
-    "menu": { "join": "Join", "issues": "Issues", "about": "About", "partners": "Partners" },
-    "colors": { "red": "#e8331c", "cream": "#f2e6c9", "black": "#000000" }
+    "email": "",
+    "instagram": "",
+    "tiktok": "",
+    "formEndpoint": "",
+    "menu": {
+      "join": "Join",
+      "issues": "Issues",
+      "about": "About",
+      "partners": "Partners"
+    },
+    "colors": {
+      "red": "#e8331c",
+      "cream": "#f2e6c9",
+      "black": "#000000"
+    }
   },
   "home": {
     "headline": "Turin\nhas an\nissue.",
@@ -17,18 +29,39 @@
   "issues": {
     "sample": true,
     "list": [
-      { "number": "01", "title": "Day One", "line": "Every day is a new beginning, but today is the first.", "release": "2027-01-31", "due": "2027-01-22" }
+      {
+        "number": "01",
+        "title": "Day One",
+        "line": "Every day is a new beginning, but today is the first.",
+        "release": "2027-01-31",
+        "due": "2027-01-22"
+      }
     ]
   },
   "join": {
     "title": "Every day is a new beginning. Make two pages about yours.",
     "rulesTitle": "How it works",
     "rules": [
-      { "label": "What you make", "text": "One double page on the theme of Issue 01, the new beginning. Any discipline that works on a page." },
-      { "label": "Page size", "text": "[Page size and file format to confirm]" },
-      { "label": "Pages due", "text": "{due}" },
-      { "label": "Planned release", "text": "{release}" },
-      { "label": "Money", "text": "Nobody pays to be published. For the first months nobody is paid either, including the people who make the magazine." }
+      {
+        "label": "What you make",
+        "text": "One double page on the theme of Issue 01, the new beginning. Any discipline that works on a page."
+      },
+      {
+        "label": "Page size",
+        "text": "[Page size and file format to confirm]"
+      },
+      {
+        "label": "Pages due",
+        "text": "{due}"
+      },
+      {
+        "label": "Planned release",
+        "text": "{release}"
+      },
+      {
+        "label": "Money",
+        "text": "Nobody pays to be published. For the first months nobody is paid either, including the people who make the magazine."
+      }
     ],
     "formTitle": "Tell us who you are"
   },
@@ -37,7 +70,7 @@
     "ideaTitle": "The idea",
     "idea": "Issue Turin is a graphic and art magazine about Turin. It is digital, free and written in English.\n\nEach issue takes one theme and hands it to the people who make things here: about fifteen of them, a double page each. The rest goes to places, events, a studio visit and partner spaces.\n\nThe first issue is called Day One. Its theme is the new beginning.",
     "curatorTitle": "The curator",
-    "curator": "Milo founded Issue Turin and curates it. He is an artist who works in sculpture and drawing, and a student at IAAD."
+    "curator": "Milo founded Issue Turin and curates it. He is an artist who works in sculpture and drawing, and a student in Design."
   },
   "partners": {
     "title": "Help us make it, without spending money.",
@@ -45,9 +78,18 @@
     "list": [],
     "helpTitle": "What helps",
     "help": [
-      { "label": "Printing", "text": "Proofs, posters or a small run of copies." },
-      { "label": "Space", "text": "A room for a launch, a meeting or a studio visit." },
-      { "label": "Materials", "text": "Paper, ink, tools and anything artists can work with." }
+      {
+        "label": "Printing",
+        "text": "Proofs, posters or a small run of copies."
+      },
+      {
+        "label": "Space",
+        "text": "A room for a launch, a meeting or a studio visit."
+      },
+      {
+        "label": "Materials",
+        "text": "Paper, ink, tools and anything artists can work with."
+      }
     ],
     "helpNote": "Spaces that work with us appear in the partner pages of the issue.",
     "contactTitle": "Write to us",
@@ -59,5 +101,6 @@
     "text": "Milo, founder of Issue Turin, is responsible for the data you send. Contact: {email}.\n\nWhat we collect: only what you type in the Join form, which is name, email, profile or portfolio link, and discipline.\n\nWhy: to answer you and to put the issue together. We ask for your consent, and you can withdraw it at any time.\n\nHow long: [How long applications are kept: to confirm]\n\nWho else sees it: {form} The site is hosted on GitHub Pages, which may record visitors' IP addresses for security.\n\nCookies: this site sets no cookies and uses no analytics.\n\nYour rights: you can ask to see, correct or delete your data by writing to us. You can also complain to the Italian data protection authority, the Garante per la protezione dei dati personali.",
     "creditsTitle": "Credits",
     "credits": "Works in the magazine belong to the people who made them and are credited on their pages.\n\nTypefaces: Anybody by Tyler Finck and Familjen Grotesk by Familjen STHLM, both under the SIL Open Font License.\n\nThe 3D book is built with three.js (MIT) and PDF.js by Mozilla (Apache 2.0)."
-  }
+  },
+  "saved": "2026-12-28T16:27:18.365Z"
 }
