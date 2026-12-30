@@ -22,7 +22,7 @@
     "headline": "Turin\nhas an\nissue.",
     "bio": "A graphic magazine from Turin. One theme per issue.",
     "themeTitle": "Every day is a new beginning, but today is the first.",
-    "themeText": "The theme of Issue 01 is the new beginning. Around fifteen artists each get a double page to answer it.\n\nAround them: places, events, a studio visit and the spaces that work with us. 48 pages, in English, free to read and download.",
+    "themeText": "The theme of Issue 01 is the new beginning. Around fifteen artists each get a double page to answer it.\n\nAround them: places, events, an interview on how the magazine began and the spaces that work with us. 48 pages, in English, free to read and download.",
     "joinTitle": "Make two pages about yours.",
     "joinText": "Send your idea by 24 January 2027. Finished pages are due by {due}."
   },
@@ -48,7 +48,7 @@
       },
       {
         "label": "Page size",
-        "text": "[Page size and file format to confirm]"
+        "text": "Two A4 pages side by side, 420 × 297 mm in total, plus 3 mm bleed on each side. Send a PDF."
       },
       {
         "label": "Ideas due",
@@ -72,7 +72,7 @@
   "about": {
     "title": "A graphic magazine from Turin. One theme per issue.",
     "ideaTitle": "The idea",
-    "idea": "Issue Turin is a graphic and art magazine about Turin. It is digital, free and written in English.\n\nEach issue takes one theme and hands it to the people who make things here: about fifteen of them, a double page each. The rest goes to places, events, a studio visit and partner spaces.\n\nThe first issue is called Day One. Its theme is the new beginning.",
+    "idea": "Issue Turin is a graphic and art magazine about Turin. It is digital, free and written in English.\n\nEach issue takes one theme and hands it to the people who make things here: about fifteen of them, a double page each. The rest goes to places, events, an interview on how the magazine began and partner spaces.\n\nThe first issue is called Day One. Its theme is the new beginning.",
     "curatorTitle": "The curator",
     "curator": "Milo founded Issue Turin and curates it. He is an artist who works in sculpture and drawing, and a student in Design."
   },
