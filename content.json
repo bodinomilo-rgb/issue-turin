@@ -1,6 +1,6 @@
 {
   "site": {
-    "name": "Issue Turin",
+    "name": "Pantofola",
     "description": "A free art and design magazine from Turin. One theme per issue.",
     "email": "",
     "instagram": "https://www.instagram.com/issue.turin?evlk=MTM3YWVjZnF4MWk0Ng%3D%3D&utm_source=qr",
@@ -18,7 +18,7 @@
     }
   },
   "home": {
-    "headline": "Turin\nhas an\nissue.",
+    "headline": "Pantofola",
     "bio": "A free art and design magazine from Turin. One theme per issue.",
     "themeTitle": "Every day is a new beginning, but today is the first.",
     "themeText": "The theme of Issue 01 is the new beginning. Around fifteen artists each get two pages to answer it.\n\nAround them: an interview on how the magazine began and the spaces that work with us. In English, free to read and download.",
@@ -71,7 +71,7 @@
       },
       {
         "label": "Rights",
-        "text": "The work stays yours and you can sell it. Issue Turin can keep it in Issue 01 forever, with your name."
+        "text": "The work stays yours and you can sell it. Pantofola can keep it in Issue 01 forever, with your name."
       },
       {
         "label": "AI",
@@ -84,9 +84,9 @@
   "about": {
     "title": "A free art and design magazine from Turin. One theme per issue.",
     "ideaTitle": "The idea",
-    "idea": "Issue Turin is a free art and design magazine about Turin. It is digital and written in English.\n\nEach issue takes one theme and hands it to the people who make things here: about fifteen of them, two pages each. The rest goes to an interview on how the magazine began and partner spaces.\n\nThe first issue is called Day One. Its theme is the new beginning.",
+    "idea": "Pantofola is a free art and design magazine about Turin. It is digital and written in English.\n\nEach issue takes one theme and hands it to the people who make things here: about fifteen of them, two pages each. The rest goes to an interview on how the magazine began and partner spaces.\n\nThe first issue is called Day One. Its theme is the new beginning.",
     "curatorTitle": "The curator",
-    "curator": "Milo founded Issue Turin and curates it. He is an artist who works in sculpture and drawing, and a student in Design."
+    "curator": "Milo founded Pantofola and curates it. He is an artist who works in sculpture and drawing, and a student in Design."
   },
   "partners": {
     "title": "Help us make it, without spending money.",
@@ -114,9 +114,9 @@
   "privacy": {
     "title": "Privacy and credits",
     "privacyTitle": "Privacy",
-    "text": "Milo, founder of Issue Turin, is responsible for the data you send. Contact: @issue.turin on Instagram.\n\nWhat we collect: this site has no forms and does not ask for your data. If you write to us on Instagram, we receive your profile and what you send, such as your name, discipline, links and idea.\n\nWhy: to answer you and to put the issue together. We use your contacts only for the magazine.\n\nHow long: you can ask us to delete them at any time.\n\nWho else sees it: Instagram handles the messages under its own privacy policy. The site is hosted on GitHub Pages, which may record visitors' IP addresses for security.\n\nCookies: this site sets no cookies and uses no analytics.\n\nYour rights: you can ask to see, correct or delete your data by writing to us. You can also complain to the Italian data protection authority, the Garante per la protezione dei dati personali.",
+    "text": "Milo, founder of Pantofola, is responsible for the data you send. Contact: @issue.turin on Instagram.\n\nWhat we collect: this site has no forms and does not ask for your data. If you write to us on Instagram, we receive your profile and what you send, such as your name, discipline, links and idea.\n\nWhy: to answer you and to put the issue together. We use your contacts only for the magazine.\n\nHow long: you can ask us to delete them at any time.\n\nWho else sees it: Instagram handles the messages under its own privacy policy. The site is hosted on GitHub Pages, which may record visitors' IP addresses for security.\n\nCookies: this site sets no cookies and uses no analytics.\n\nYour rights: you can ask to see, correct or delete your data by writing to us. You can also complain to the Italian data protection authority, the Garante per la protezione dei dati personali.",
     "creditsTitle": "Credits",
-    "credits": "Works in the magazine belong to the people who made them and are credited on their pages. Issue Turin can keep them in the issue they were made for.\n\nTypefaces: Anybody by Tyler Finck and Familjen Grotesk by Familjen STHLM, both under the SIL Open Font License.\n\nThe 3D book is built with three.js (MIT) and PDF.js by Mozilla (Apache 2.0)."
+    "credits": "Works in the magazine belong to the people who made them and are credited on their pages. Pantofola can keep them in the issue they were made for.\n\nTypefaces: Anybody by Tyler Finck and Familjen Grotesk by Familjen STHLM, both under the SIL Open Font License.\n\nThe 3D book is built with three.js (MIT) and PDF.js by Mozilla (Apache 2.0)."
   },
   "saved": "2026-12-28T18:07:00.003Z"
 }

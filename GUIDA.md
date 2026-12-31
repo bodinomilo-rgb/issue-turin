@@ -1,4 +1,4 @@
-# Issue Turin: guida al sito
+# Pantofola: guida al sito
 
 - Sito: https://bodinomilo-rgb.github.io/issue-turin/
 - Pannello per modificarlo: https://bodinomilo-rgb.github.io/issue-turin/admin/

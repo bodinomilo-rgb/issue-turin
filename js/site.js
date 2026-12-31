@@ -95,7 +95,8 @@ function fit(k = 1) {
     return at(50 + (a - 50) * k);
   }
   for (const s of h1.children) {
-    s.style.transform = '';
+    s.style.transform = s.style.fontSize = ''; s.style.fontStretch = '75%';
+    if (s.offsetWidth > room) s.style.fontSize = parseFloat(getComputedStyle(s).fontSize) * room / s.offsetWidth * .99 + 'px';   // a long word gets smaller, not squashed
     let a = 50, b = 150;
     for (let i = 0; i < 9; i++) { const m = (a + b) / 2; s.style.fontStretch = m + '%'; s.offsetWidth > room ? b = m : a = m; }
     s.style.fontStretch = 50 + (a - 50) * k + '%';
@@ -133,7 +134,7 @@ async function load(issue) {
   const dl = btn('download'); dl.hidden = !issue.url; if (issue.url) dl.href = issue.url;
   $$('[data-picker] button').forEach(b => b.setAttribute('aria-pressed', b.dataset.n === issue.number));
   try {
-    pdf ||= await import('./pdf.js');
+    pdf ||= await import('./pdf.js?v=2');
     source = issue.url ? await pdf.openPdf(issue.url) : pdf.blankMagazine(title);
   } catch (e) {
     console.error(e);
@@ -144,7 +145,7 @@ async function load(issue) {
   if (isPlain) return showPlain();
   try {
     if (!book) {
-      const { Book } = await import('./book.js?v=3');
+      const { Book } = await import('./book.js?v=4');
       book = new Book(stage, { onChange: status });
       book.onLost = () => showPlain(true);
       book.hero = box.closest('[data-slot]')?.dataset.slot === 'home';

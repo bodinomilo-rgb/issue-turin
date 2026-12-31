@@ -262,7 +262,7 @@ const enter = async () => {
   await open();
   $('#login').hidden = true; $('#app').hidden = $('#tools').hidden = false; draw();
 };
-$('#make-key').href = 'https://github.com/settings/personal-access-tokens/new?' + new URLSearchParams({ name: 'Issue Turin editor', description: 'Modifica il sito issue-turin', target_name: OWNER, expires_in: 365, contents: 'write' });
+$('#make-key').href = 'https://github.com/settings/personal-access-tokens/new?' + new URLSearchParams({ name: 'Pantofola editor', description: 'Modifica il sito issue-turin', target_name: OWNER, expires_in: 365, contents: 'write' });
 $('#history').href = `https://github.com/${OWNER}/${REPO}/commits/${BRANCH}`;
 $('#login-form').onsubmit = async e => {
   e.preventDefault(); key = $('#key').value.trim(); $('#login-msg').textContent = 'Controllo la chiave';

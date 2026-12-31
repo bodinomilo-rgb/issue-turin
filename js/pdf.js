@@ -45,7 +45,7 @@ export function blankMagazine(title) {
       if (n === 1 || n === 8) {
         g.beginPath(); g.arc(w / 2, h * .8, w * .4, Math.PI, 0); g.fill();
         g.font = `900 ${w * .13}px Anybody, sans-serif`;
-        if (n === 1) { g.fillText('Issue Turin', w * .06, w * .19, w * .88);
+        if (n === 1) { g.fillText('Pantofola', w * .06, w * .19, w * .88);
           g.font = `700 ${w * .055}px Familjen, sans-serif`; g.fillText(title + '. Cover to come.', w * .06, h * .94, w * .88); }
       }
       return c;

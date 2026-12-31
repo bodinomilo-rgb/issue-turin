@@ -1,4 +1,4 @@
-# Issue Turin
+# Pantofola
 
 A free art and design magazine from Turin. One theme per issue.
 
