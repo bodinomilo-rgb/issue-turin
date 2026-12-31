@@ -1,5 +1,5 @@
 # Issue Turin
 
-A graphic magazine from Turin. One theme per issue.
+A free art and design magazine from Turin. One theme per issue.
 
 Static site, no build step. Istruzioni in italiano: [GUIDA.md](GUIDA.md).

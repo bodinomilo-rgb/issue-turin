@@ -28,21 +28,20 @@ const TABS = [
     T('partners.contactTitle', 'Titolo contatti'), A('partners.contact', 'Testo contatti')]],
   ['Join', [
     T('join.title', 'Titolo della pagina'), T('join.rulesTitle', 'Titolo delle regole'),
-    { ...pairs('join.rules', 'Regole', 'Aggiungi una regola'), hint: TOKENS }, T('join.formTitle', 'Titolo del modulo')]],
+    { ...pairs('join.rules', 'Regole', 'Aggiungi una regola'), hint: TOKENS }, T('join.contactTitle', 'Titolo contatto'), A('join.contact', 'Testo contatto')]],
   ['About', [
     A('about.title', 'Titolo della pagina'), T('about.ideaTitle', 'Titolo idea'), A('about.idea', 'Testo idea'),
     T('about.curatorTitle', 'Titolo curatore'), A('about.curator', 'Testo curatore')]],
   ['Contatti', [
-    { k: 'site.email', label: 'Email', type: 'email', hint: 'È pubblica. Finché manca, il modulo Join non funziona.' },
-    { k: 'site.instagram', label: 'Link Instagram', type: 'url' }, { k: 'site.tiktok', label: 'Link TikTok', type: 'url' },
-    { k: 'site.formEndpoint', label: 'Indirizzo del modulo (Formspree)', type: 'url', hint: 'Facoltativo. Se è vuoto, il modulo Join apre l\'app email di chi si candida.' }]],
+    { k: 'site.email', label: 'Email', type: 'email', hint: 'È pubblica. Facoltativa: chi vuole partecipare scrive su Instagram.' },
+    { k: 'site.instagram', label: 'Link Instagram', type: 'url' }, { k: 'site.tiktok', label: 'Link TikTok', type: 'url' }]],
   ['Aspetto', [
     T('site.name', 'Nome del sito'), A('site.description', 'Descrizione per Google'),
     { k: 'site.colors.red', label: 'Colore principale', type: 'color' }, { k: 'site.colors.cream', label: 'Colore chiaro', type: 'color' }, { k: 'site.colors.black', label: 'Colore scuro', type: 'color' },
     T('site.menu.join', 'Menu: Join'), T('site.menu.issues', 'Menu: Issues'), T('site.menu.about', 'Menu: About'), T('site.menu.partners', 'Menu: Partners')]],
   ['Privacy', [
     T('privacy.title', 'Titolo della pagina'), T('privacy.privacyTitle', 'Titolo privacy'),
-    A('privacy.text', 'Nota privacy', '{email} diventa la tua email, {form} dice come arrivano le candidature. Il testo tra [parentesi quadre] appare come segnaposto.'),
+    A('privacy.text', 'Nota privacy', '{email} diventa la tua email. Il testo tra [parentesi quadre] appare come segnaposto.'),
     T('privacy.creditsTitle', 'Titolo crediti'), A('privacy.credits', 'Crediti')]]
 ];
 

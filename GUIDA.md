@@ -39,6 +39,5 @@ Il PDF è pubblico appena salvi, anche prima della data di uscita.
 
 - Il repository è pubblico: chiunque può leggere i file e le versioni vecchie, anche un PDF che hai tolto. Non caricare candidature o dati degli autori.
 - **Annullare:** nel pannello, **Versioni precedenti** apre lo storico su GitHub.
-- **Candidature:** con la sola email, il modulo Join apre l'app email di chi si candida. Per riceverle direttamente crea un modulo su formspree.io e incolla l'indirizzo in **Contatti**.
-- Etichette e messaggi del modulo Join (Name, Email, Send application) non sono nel pannello: stanno in `index.html` e `js/site.js`.
+- **Candidature:** arrivano su Instagram. Il pulsante in Join usa il link che metti in **Contatti**.
 - **Non vedo le modifiche:** aspetta qualche minuto e ricarica.

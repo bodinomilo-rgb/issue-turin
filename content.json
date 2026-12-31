@@ -1,11 +1,10 @@
 {
   "site": {
     "name": "Issue Turin",
-    "description": "A graphic magazine from Turin. One theme per issue.",
+    "description": "A free art and design magazine from Turin. One theme per issue.",
     "email": "",
     "instagram": "https://www.instagram.com/issue.turin?evlk=MTM3YWVjZnF4MWk0Ng%3D%3D&utm_source=qr",
     "tiktok": "",
-    "formEndpoint": "",
     "menu": {
       "join": "Join",
       "issues": "Issues",
@@ -20,9 +19,9 @@
   },
   "home": {
     "headline": "Turin\nhas an\nissue.",
-    "bio": "A graphic magazine from Turin. One theme per issue.",
+    "bio": "A free art and design magazine from Turin. One theme per issue.",
     "themeTitle": "Every day is a new beginning, but today is the first.",
-    "themeText": "The theme of Issue 01 is the new beginning. Around fifteen artists each get a double page to answer it.\n\nAround them: places, events, an interview on how the magazine began and the spaces that work with us. 48 pages, in English, free to read and download.",
+    "themeText": "The theme of Issue 01 is the new beginning. Around fifteen artists each get two pages to answer it.\n\nAround them: places, events, an interview on how the magazine began and the spaces that work with us. In English, free to read and download.",
     "joinTitle": "Make two pages about yours.",
     "joinText": "Send your idea by 24 January 2027. Finished pages are due by {due}."
   },
@@ -44,11 +43,15 @@
     "rules": [
       {
         "label": "What you make",
-        "text": "One double page on the theme of Issue 01, the new beginning. Any discipline that works on a page."
+        "text": "Two pages on the theme of Issue 01, the new beginning, as one image or as two separate pages. Any discipline that works on a page."
       },
       {
         "label": "Page size",
         "text": "Two A4 pages side by side, 420 × 297 mm in total, plus 3 mm bleed on each side. Send a PDF."
+      },
+      {
+        "label": "Words",
+        "text": "You place the title, your name and a description of 60 to 80 words on the pages yourself, in English."
       },
       {
         "label": "Ideas due",
@@ -64,15 +67,24 @@
       },
       {
         "label": "Money",
-        "text": "Nobody pays to be published. For the first months nobody is paid either, including the people who make the magazine."
+        "text": "Nobody pays to be published. Issue 01 is not paid."
+      },
+      {
+        "label": "Rights",
+        "text": "The work stays yours and you can sell it. Issue Turin can keep it in Issue 01 forever, with your name."
+      },
+      {
+        "label": "AI",
+        "text": "Allowed, but better without. If you used it, tell us."
       }
     ],
-    "formTitle": "Tell us who you are"
+    "contactTitle": "Write to us on Instagram",
+    "contact": "Send us your name and discipline, a link to some of your work, and your idea in three lines. Add a sketch if you like."
   },
   "about": {
-    "title": "A graphic magazine from Turin. One theme per issue.",
+    "title": "A free art and design magazine from Turin. One theme per issue.",
     "ideaTitle": "The idea",
-    "idea": "Issue Turin is a graphic and art magazine about Turin. It is digital, free and written in English.\n\nEach issue takes one theme and hands it to the people who make things here: about fifteen of them, a double page each. The rest goes to places, events, an interview on how the magazine began and partner spaces.\n\nThe first issue is called Day One. Its theme is the new beginning.",
+    "idea": "Issue Turin is a free art and design magazine about Turin. It is digital and written in English.\n\nEach issue takes one theme and hands it to the people who make things here: about fifteen of them, two pages each. The rest goes to places, events, an interview on how the magazine began and partner spaces.\n\nThe first issue is called Day One. Its theme is the new beginning.",
     "curatorTitle": "The curator",
     "curator": "Milo founded Issue Turin and curates it. He is an artist who works in sculpture and drawing, and a student in Design."
   },
@@ -102,9 +114,9 @@
   "privacy": {
     "title": "Privacy and credits",
     "privacyTitle": "Privacy",
-    "text": "Milo, founder of Issue Turin, is responsible for the data you send. Contact: {email}.\n\nWhat we collect: only what you type in the Join form, which is name, email, profile or portfolio link, and discipline.\n\nWhy: to answer you and to put the issue together. We ask for your consent, and you can withdraw it at any time.\n\nHow long: [How long applications are kept: to confirm]\n\nWho else sees it: {form} The site is hosted on GitHub Pages, which may record visitors' IP addresses for security.\n\nCookies: this site sets no cookies and uses no analytics.\n\nYour rights: you can ask to see, correct or delete your data by writing to us. You can also complain to the Italian data protection authority, the Garante per la protezione dei dati personali.",
+    "text": "Milo, founder of Issue Turin, is responsible for the data you send. Contact: @issue.turin on Instagram.\n\nWhat we collect: this site has no forms and does not ask for your data. If you write to us on Instagram, we receive your profile and what you send, such as your name, discipline, links and idea.\n\nWhy: to answer you and to put the issue together. We use your contacts only for the magazine.\n\nHow long: you can ask us to delete them at any time.\n\nWho else sees it: Instagram handles the messages under its own privacy policy. The site is hosted on GitHub Pages, which may record visitors' IP addresses for security.\n\nCookies: this site sets no cookies and uses no analytics.\n\nYour rights: you can ask to see, correct or delete your data by writing to us. You can also complain to the Italian data protection authority, the Garante per la protezione dei dati personali.",
     "creditsTitle": "Credits",
-    "credits": "Works in the magazine belong to the people who made them and are credited on their pages.\n\nTypefaces: Anybody by Tyler Finck and Familjen Grotesk by Familjen STHLM, both under the SIL Open Font License.\n\nThe 3D book is built with three.js (MIT) and PDF.js by Mozilla (Apache 2.0)."
+    "credits": "Works in the magazine belong to the people who made them and are credited on their pages. Issue Turin can keep them in the issue they were made for.\n\nTypefaces: Anybody by Tyler Finck and Familjen Grotesk by Familjen STHLM, both under the SIL Open Font License.\n\nThe 3D book is built with three.js (MIT) and PDF.js by Mozilla (Apache 2.0)."
   },
   "saved": "2026-12-28T18:07:00.003Z"
 }

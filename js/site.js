@@ -26,7 +26,7 @@ async function look() {
 await look();
 const next = list.find(i => !found.some(f => f.number === i.number)), focus = next || found.at(-1) || { number: '01' };
 
-/* Text. {email} {due} {release} {form} are filled in; [square brackets] show as a dashed placeholder. */
+/* Text. {email} {due} {release} are filled in; [square brackets] show as a dashed placeholder. */
 const LINKS = { email: 'Email', instagram: 'Instagram', tiktok: 'TikTok' };
 function link(el, k) {
   const v = k === 'email' ? (S.email || '').trim() : web((S[k] || '').trim());
@@ -34,15 +34,13 @@ function link(el, k) {
   el.href = k === 'email' ? 'mailto:' + v : v; el.textContent = k === 'email' ? v : LINKS[k];
   return el;
 }
-let formHost = ''; try { formHost = new URL(S.formEndpoint).hostname; } catch {}
 const fill = {
   email: () => link(make('a'), 'email'),
   due: () => focus.due ? make('b', nice(focus.due)) : make('span', '[Date to add]', 'missing'),
-  release: () => focus.release ? make('b', nice(focus.release)) : make('span', '[Date to add]', 'missing'),
-  form: () => document.createTextNode(formHost ? `applications reach us through a form service (${formHost}).` : 'applications reach us by email.')
+  release: () => focus.release ? make('b', nice(focus.release)) : make('span', '[Date to add]', 'missing')
 };
 function rich(el, text) {
-  el.replaceChildren(...String(text ?? '').split(/(\{(?:email|due|release|form)\}|\[[^\]]+\])/).filter(Boolean).map(t =>
+  el.replaceChildren(...String(text ?? '').split(/(\{(?:email|due|release)\}|\[[^\]]+\])/).filter(Boolean).map(t =>
     t[0] === '{' && fill[t.slice(1, -1)] ? fill[t.slice(1, -1)]() : t[0] === '[' && t.endsWith(']') ? make('span', t, 'missing') : t));
   return el;
 }
@@ -222,31 +220,6 @@ function route(e) {
   if (e) { scrollTo(0, 0); $('main').focus({ preventScroll: true }); }
 }
 addEventListener('hashchange', route); route();
-
-/* Join form */
-const form = $('#join-form'), say = $('.status', form);
-form.addEventListener('submit', async e => {
-  e.preventDefault();
-  const bad = [...form.elements].filter(f => f.willValidate && !f.checkValidity());
-  [...form.elements].forEach(f => f.name && f.setAttribute('aria-invalid', bad.includes(f)));
-  if (bad.length) {
-    say.textContent = { name: 'Add your name.', email: 'Add a complete email address.', portfolio: 'Add a link to your work.', discipline: 'Add your discipline.', privacy_consent: 'Tick the privacy box to send the application.' }[bad[0].name];
-    return bad[0].focus();
-  }
-  const data = new FormData(form);
-  if (S.formEndpoint) {
-    say.textContent = 'Sending your application.';
-    try {
-      const r = await fetch(S.formEndpoint, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
-      if (!r.ok) throw r.status;
-      form.reset(); say.textContent = 'Application sent. We will reply by email.';
-    } catch { say.textContent = 'The application was not sent. Check your connection and try again' + (S.email ? `, or write to ${S.email}.` : '.'); }
-  } else if (S.email) {
-    const body = `Name: ${data.get('name')}\nEmail: ${data.get('email')}\nPortfolio: ${data.get('portfolio')}\nDiscipline: ${data.get('discipline')}\nPrivacy consent: yes`;
-    location.href = `mailto:${S.email}?subject=${encodeURIComponent('Join ' + S.name)}&body=${encodeURIComponent(body)}`;
-    say.textContent = `Your email app opens with the application written. Press send there.\nIf nothing opens, write to ${S.email}.`;
-  } else say.textContent = 'Not sent: this form is not connected yet. [Email address to add]';
-});
 
 /* Start */
 if (found.length > 1) {

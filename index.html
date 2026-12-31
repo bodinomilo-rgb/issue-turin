@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Issue Turin</title>
-<meta name="claude:search" content="Website of Issue Turin, a free digital graphic and art magazine about Turin with one theme per issue. Visitors flip through the magazine as a 3D book, see the countdown to Issue 01 Day One, apply to make two pages, and contact the magazine as partners. Bold stretched type in black, cream and red.">
-<meta name="description" content="A graphic magazine from Turin. One theme per issue.">
+<meta name="claude:search" content="Website of Issue Turin, a free digital art and design magazine about Turin with one theme per issue. Visitors flip through the magazine as a 3D book, see the countdown to Issue 01 Day One, find out how to make two pages, and contact the magazine as partners. Bold stretched type in black, cream and red.">
+<meta name="description" content="A free art and design magazine from Turin. One theme per issue.">
 <meta property="og:title" content="Issue Turin">
-<meta property="og:description" content="Turin has an issue. A graphic magazine from Turin, one theme per issue.">
+<meta property="og:description" content="Turin has an issue. A free art and design magazine from Turin, one theme per issue.">
 <meta name="theme-color" content="#e8331c">
 <link rel="icon" href="icon.svg?v=2" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-180.png">
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=5">
 <script>document.documentElement.classList.add("wait");setTimeout(()=>document.documentElement.classList.remove("wait"),2500)</script>
 </head>
 <body>
@@ -37,7 +37,7 @@
   <section class="hero red">
     <div class="words">
       <h1 class="fit" aria-label="Turin has an issue."><span>Turin</span><span>has an</span><span>issue.</span></h1>
-      <p class="bio" data-t="home.bio">A graphic magazine from Turin. One theme per issue.</p>
+      <p class="bio" data-t="home.bio">A free art and design magazine from Turin. One theme per issue.</p>
       <p class="actions"><a class="btn" href="#join" data-t="site.menu.join">Join</a> <a class="btn line" data-link="instagram">Instagram</a></p>
     </div>
     <div class="slot" data-slot="home"></div>
@@ -49,7 +49,7 @@
   <section class="cream two">
     <h2 data-t="home.themeTitle">Every day is a new beginning, but today is the first.</h2>
     <div>
-      <div data-p="home.themeText"><p>The theme of Issue 01 is the new beginning. Around fifteen artists each get a double page to answer it.</p><p>Around them: places, events, an interview on how the magazine began and the spaces that work with us. 48 pages, in English, free to read and download.</p></div>
+      <div data-p="home.themeText"><p>The theme of Issue 01 is the new beginning. Around fifteen artists each get two pages to answer it.</p><p>Around them: places, events, an interview on how the magazine began and the spaces that work with us. In English, free to read and download.</p></div>
       <p><a href="#about" data-t="site.menu.about">About</a></p>
     </div>
   </section>
@@ -70,21 +70,11 @@
       <h2 data-t="join.rulesTitle">How it works</h2>
       <dl data-list="join.rules"></dl>
     </div>
-    <form id="join-form" novalidate>
-      <h2 data-t="join.formTitle">Tell us who you are</h2>
-      <label for="f-name">Name</label>
-      <input id="f-name" name="name" autocomplete="name" required>
-      <label for="f-email">Email</label>
-      <input id="f-email" name="email" type="email" autocomplete="email" required>
-      <label for="f-link">Profile or portfolio link</label>
-      <input id="f-link" name="portfolio" inputmode="url" autocapitalize="off" required>
-      <label for="f-disc">Discipline</label>
-      <input id="f-disc" name="discipline" placeholder="Drawing, photography, type" required>
-      <label class="check" for="f-ok"><input id="f-ok" name="privacy_consent" type="checkbox" value="yes" required>
-        <span>I agree that Issue Turin uses these details to reply to me about the magazine, as described in the <a href="#privacy">privacy note</a>.</span></label>
-      <button class="btn">Send application</button>
-      <p class="status" role="status"></p>
-    </form>
+    <div>
+      <h2 data-t="join.contactTitle">Write to us on Instagram</h2>
+      <p data-t="join.contact">Send us your name and discipline, a link to some of your work, and your idea in three lines. Add a sketch if you like.</p>
+      <p><a class="btn" data-link="instagram">Instagram</a></p>
+    </div>
   </section>
 </div>
 
@@ -106,11 +96,11 @@
 
 <!-- ABOUT -->
 <div class="view" data-view="about">
-  <section class="black title"><h1 data-t="about.title">A graphic magazine from Turin. One theme per issue.</h1></section>
+  <section class="black title"><h1 data-t="about.title">A free art and design magazine from Turin. One theme per issue.</h1></section>
   <section class="cream two">
     <div>
       <h2 data-t="about.ideaTitle">The idea</h2>
-      <div data-p="about.idea"><p>Issue Turin is a graphic and art magazine about Turin. It is digital, free and written in English.</p><p>Each issue takes one theme and hands it to the people who make things here: about fifteen of them, a double page each. The rest goes to places, events, an interview on how the magazine began and partner spaces.</p><p>The first issue is called Day One. Its theme is the new beginning.</p></div>
+      <div data-p="about.idea"><p>Issue Turin is a free art and design magazine about Turin. It is digital and written in English.</p><p>Each issue takes one theme and hands it to the people who make things here: about fifteen of them, two pages each. The rest goes to places, events, an interview on how the magazine began and partner spaces.</p><p>The first issue is called Day One. Its theme is the new beginning.</p></div>
     </div>
     <div>
       <h2 data-t="about.curatorTitle">The curator</h2>
@@ -178,6 +168,6 @@
   </div>
 </template>
 
-<script type="module" src="js/site.js?v=3"></script>
+<script type="module" src="js/site.js?v=4"></script>
 </body>
 </html>
