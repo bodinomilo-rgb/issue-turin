@@ -1,15 +1,15 @@
-@font-face{font-family:Anybody;src:url(../lib/fonts/anybody.woff2) format("woff2");font-weight:100 900;font-stretch:50% 150%}
-@font-face{font-family:Familjen;src:url(../lib/fonts/familjen.woff2) format("woff2");font-weight:400 700}
+@font-face{font-family:Fraunces Display;src:url(../lib/fonts/fraunces-display.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Fraunces Text;src:url(../lib/fonts/fraunces-text.woff2) format("woff2");font-weight:400 700;font-display:swap}
 :root{--red:#e8331c;--cream:#f2e6c9;color-scheme:light}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
-body{margin:0;background:var(--cream);color:#000;font:17px/1.5 Familjen,Arial,sans-serif}
+body{margin:0;background:var(--cream);color:#000;font:17px/1.5 Fraunces Text,Georgia,serif}
 header{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;padding:10px 16px;background:#000;color:var(--cream)}
-header b{font:900 18px/1 Anybody,sans-serif;font-stretch:120%}
+header b{font:900 22px/1 Fraunces Display,Georgia,serif;}
 #state{flex:1 1 140px;font-size:15px}
 #tools{display:flex;gap:8px}
-h1,h2{font-family:Anybody,sans-serif;font-stretch:85%;font-weight:800;line-height:1.05}h1{font-size:34px;margin:0 0 .4em}h2{font-size:22px;margin:1.8em 0 .4em}
+h1,h2{font-family:Fraunces Display,Georgia,serif;font-weight:900;line-height:1.05}h1{font-size:34px;margin:0 0 .4em}h2{font-size:22px;margin:1.8em 0 .4em}
 main{max-width:720px;margin:0 auto;padding:24px 16px 64px}
-button,.file{min-height:44px;padding:8px 16px;border:2px solid #000;background:none;color:#000;font:700 16px/1.2 Familjen,Arial,sans-serif;cursor:pointer;border-radius:0}
+button,.file{min-height:44px;padding:8px 16px;border:2px solid #000;background:none;color:#000;font:700 16px/1.2 Fraunces Text,Georgia,serif;cursor:pointer;border-radius:0}
 button:hover,.file:hover{background:#fff}
 button.main{background:var(--red);border-color:var(--red)}button.main:hover{background:#fff;border-color:#fff}
 button:disabled{opacity:.45;cursor:default}

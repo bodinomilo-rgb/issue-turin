@@ -81,30 +81,21 @@ function tick() {
 tick(); setInterval(tick, 5000);
 document.documentElement.classList.remove('wait');
 
-/* Headline: every line is stretched to the same width, using the font's own widths */
+/* Headline: every line is as wide as the page. It opens thin and grows to full weight */
 const h1 = $('.fit');
 function fit(k = 1) {
   const room = h1.clientWidth; if (!room) return;
-  h1.style.fontSize = '';
-  if (getComputedStyle(h1).display === 'flex') {          // on a computer: one line across the page
-    const all = [...h1.children], gap = () => parseFloat(getComputedStyle(h1).columnGap) * (all.length - 1);
-    const wide = () => all.reduce((n, s) => n + s.offsetWidth, gap()), at = v => all.forEach(s => { s.style.transform = ''; s.style.flex = 'none'; s.style.fontStretch = v + '%'; });
-    at(60); if (wide() > room) h1.style.fontSize = parseFloat(getComputedStyle(h1).fontSize) * room / wide() * .99 + 'px';
-    let a = 50, b = 150;
-    for (let i = 0; i < 9; i++) { const m = (a + b) / 2; at(m); wide() > room ? b = m : a = m; }
-    return at(50 + (a - 50) * k);
-  }
-  for (const s of h1.children) {
-    s.style.transform = s.style.fontSize = ''; s.style.fontStretch = '75%';
-    if (s.offsetWidth > room) s.style.fontSize = parseFloat(getComputedStyle(s).fontSize) * room / s.offsetWidth * .99 + 'px';   // a long word gets smaller, not squashed
-    let a = 50, b = 150;
-    for (let i = 0; i < 9; i++) { const m = (a + b) / 2; s.style.fontStretch = m + '%'; s.offsetWidth > room ? b = m : a = m; }
-    s.style.fontStretch = 50 + (a - 50) * k + '%';
-    if (s.offsetWidth > room) s.style.transform = `scaleX(${room / s.offsetWidth})`;
-  }
+  const all = [...h1.children], row = getComputedStyle(h1).display === 'flex';   // on a computer: one line across the page
+  h1.style.fontSize = ''; all.forEach(s => { s.style.fontSize = ''; s.style.flex = 'none'; s.style.fontWeight = 900; });
+  const px = parseFloat(getComputedStyle(h1).fontSize), most = innerWidth * .4;
+  if (row) {
+    const wide = all.reduce((n, s) => n + s.offsetWidth, parseFloat(getComputedStyle(h1).columnGap) * (all.length - 1));
+    h1.style.fontSize = Math.min(most, px * room / wide * .995) + 'px';
+  } else for (const s of all) s.style.fontSize = Math.min(most, px * room / s.offsetWidth * .995) + 'px';
+  all.forEach(s => { s.style.fontWeight = Math.round(100 + 800 * k); });
 }
 const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
-document.fonts.load('900 100px Anybody', 'Turin').finally(() => {
+document.fonts.load('900 100px "Fraunces Display"', 'Pantofola').finally(() => {
   if (still || !h1.clientWidth) fit(); else {
     const t0 = performance.now();
     (function grow(t) { const p = Math.min(1, Math.max(0, t - t0) / 900); fit(1 - (1 - p) ** 4); if (p < 1) requestAnimationFrame(grow); })(t0);
@@ -134,7 +125,7 @@ async function load(issue) {
   const dl = btn('download'); dl.hidden = !issue.url; if (issue.url) dl.href = issue.url;
   $$('[data-picker] button').forEach(b => b.setAttribute('aria-pressed', b.dataset.n === issue.number));
   try {
-    pdf ||= await import('./pdf.js?v=2');
+    pdf ||= await import('./pdf.js?v=3');
     source = issue.url ? await pdf.openPdf(issue.url) : pdf.blankMagazine(title);
   } catch (e) {
     console.error(e);
@@ -145,12 +136,12 @@ async function load(issue) {
   if (isPlain) return showPlain();
   try {
     if (!book) {
-      const { Book } = await import('./book.js?v=4');
+      const { Book } = await import('./book.js?v=5');
       book = new Book(stage, { onChange: status });
       book.onLost = () => showPlain(true);
       book.hero = box.closest('[data-slot]')?.dataset.slot === 'home';
     }
-    await document.fonts.load('900 40px Anybody', 'Issue');
+    await document.fonts.load('900 40px "Fraunces Display"', 'Pantofola');
     book.spineText = `${S.name}  ${issue.number}  ${issue.title || ''}`;
     await book.open(source);
     $('.load')?.remove();

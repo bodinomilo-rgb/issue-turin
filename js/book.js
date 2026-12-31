@@ -118,7 +118,7 @@ export class Book {
     s.fillStyle = `rgb(${px[0]},${px[1]},${px[2]})`; s.fillRect(0, 0, 64, 1400);
     s.fillStyle = px[0] * .3 + px[1] * .59 + px[2] * .11 > 110 ? '#000' : '#f2e6c9';
     s.translate(32, 60); s.rotate(Math.PI / 2); s.textBaseline = 'middle';
-    s.font = '900 40px Anybody, sans-serif'; s.fillText(this.spineText || 'Pantofola', 0, 2);
+    s.font = '900 40px "Fraunces Display", serif'; s.fillText(this.spineText || 'Pantofola', 0, 2);
     const st = new THREE.CanvasTexture(sc); st.colorSpace = THREE.SRGBColorSpace; st.anisotropy = 8;
     const sg = new THREE.PlaneGeometry(1, 1); sg.rotateY(-Math.PI / 2); sg.translate(0, 0, .5);
     this.spine = new THREE.Mesh(sg, new THREE.MeshLambertMaterial({ map: st, side: THREE.DoubleSide }));

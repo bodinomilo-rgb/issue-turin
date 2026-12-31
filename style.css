@@ -1,9 +1,9 @@
-@font-face{font-family:Anybody;src:url(lib/fonts/anybody.woff2) format("woff2");font-weight:100 900;font-stretch:50% 150%;font-display:swap}
-@font-face{font-family:Familjen;src:url(lib/fonts/familjen.woff2) format("woff2");font-weight:400 700;font-display:swap}
-:root{color-scheme:light;--red:#e8331c;--cream:#f2e6c9;--black:#000;--pad:clamp(16px,4vw,56px);--head:Anybody,Impact,sans-serif}
+@font-face{font-family:Fraunces Display;src:url(lib/fonts/fraunces-display.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Fraunces Text;src:url(lib/fonts/fraunces-text.woff2) format("woff2");font-weight:400 700;font-display:swap}
+:root{color-scheme:light;--red:#e8331c;--cream:#f2e6c9;--black:#000;--pad:clamp(16px,4vw,56px);--head:Fraunces Display,Georgia,serif}
 *{box-sizing:border-box;min-width:0}
 html{background:var(--black)}
-body{margin:0;font:18px/1.5 Familjen,Arial,sans-serif;color:var(--black);background:var(--red);overflow-x:clip}
+body{margin:0;font:18px/1.5 Fraunces Text,Georgia,serif;color:var(--black);background:var(--red);overflow-x:clip}
 a{color:inherit;text-underline-offset:.18em;text-decoration-thickness:1px}
 a:hover{text-decoration-thickness:3px}
 :focus-visible{outline:3px solid currentColor;outline-offset:3px}
@@ -12,30 +12,30 @@ main:focus{outline:0}
 .red{background:var(--red)}.cream{background:var(--cream)}.black{background:var(--black);color:var(--cream)}
 section{padding:clamp(48px,8vw,112px) var(--pad)}
 p{margin:0 0 1em;max-width:58ch}
-h1,h2{font-family:var(--head);font-weight:800;line-height:1.02;margin:0;text-wrap:balance}
-h1{font-size:clamp(38px,7vw,104px);font-stretch:85%;letter-spacing:-.01em}
-h2{font-size:clamp(28px,3.6vw,52px);font-stretch:85%;margin-bottom:.6em}
+h1,h2{font-family:var(--head);font-weight:900;line-height:1.02;margin:0;text-wrap:balance}
+h1{font-size:clamp(38px,7vw,104px);letter-spacing:-.01em}
+h2{font-size:clamp(28px,3.6vw,52px);margin-bottom:.6em}
 .skip{position:absolute;left:-999px}.skip:focus{left:0;top:0;padding:12px;background:#000;color:var(--cream);z-index:9}
 
 header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 24px;padding:10px var(--pad);background:var(--black);color:var(--cream)}
-.mark{display:flex;align-items:center;gap:14px;font:900 22px/1 var(--head);font-stretch:130%;text-decoration:none}
+.mark{display:flex;align-items:center;gap:14px;font:900 30px/1 var(--head);text-decoration:none}
 .mark img{display:block;width:72px;height:72px}
 nav{display:flex;gap:clamp(14px,2.4vw,32px)}
 nav a{padding:10px 0;text-decoration:none}
 nav a:hover,nav a[aria-current]{text-decoration:underline;text-decoration-thickness:3px}
 
-.btn{display:inline-block;padding:13px 24px;border:2px solid #000;background:#000;color:var(--cream);font:700 18px/1.2 Familjen,Arial,sans-serif;text-decoration:none;cursor:pointer;border-radius:0}
+.btn{display:inline-block;padding:13px 24px;border:2px solid #000;background:#000;color:var(--cream);font:700 18px/1.2 Fraunces Text,Georgia,serif;text-decoration:none;cursor:pointer;border-radius:0}
 .btn.line{background:none;color:inherit}
 .btn:hover{background:var(--cream);color:#000}
 .missing,.btn.missing{border:2px dashed currentColor;background:none;color:inherit;padding:2px 8px;text-decoration:none;font-weight:700}
 .btn.missing{padding:13px 16px}
 
 .hero{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(16px,2vw,28px);padding-block:clamp(20px,2.4vw,36px)}
-.fit{font-weight:900;letter-spacing:-.02em;font-size:clamp(84px,12.5vw,300px);line-height:.8;padding-top:.07em}
+.fit{font-weight:900;letter-spacing:-.02em;font-size:100px;line-height:.95}
 .fit span{display:block;white-space:nowrap;width:max-content;transform-origin:0 50%}
 .bio{font-size:clamp(20px,1.9vw,27px);line-height:1.3;margin:1.3em 0 1em;max-width:26ch}
 .actions{display:flex;flex-wrap:wrap;gap:12px;margin:0}
-.count .big{font:800 clamp(34px,6.4vw,96px)/1.02 var(--head);font-stretch:75%;max-width:none;margin-bottom:.35em;font-variant-numeric:tabular-nums;text-wrap:balance}
+.count .big{font:900 clamp(34px,6.4vw,96px)/1.02 var(--head);max-width:none;margin-bottom:.35em;font-variant-numeric:tabular-nums;text-wrap:balance}
 .count p:last-child{margin:0}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(32px,6vw,96px)}
 .two>h2{font-size:clamp(32px,4.8vw,72px);margin:0}
@@ -63,7 +63,7 @@ dl{margin:0 0 1.5em}dt{font-weight:700;margin-top:1.1em}dd{margin:0;max-width:52
 [data-slot=home] .more{display:none}
 [data-slot=home] .bar{justify-content:center}
 .bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;color:#000}
-.bar button,.bar a{display:grid;place-items:center;min-width:46px;height:46px;padding:0;border:0;background:none;color:inherit;font:700 16px/1 Familjen,Arial,sans-serif;cursor:pointer;text-decoration:none}
+.bar button,.bar a{display:grid;place-items:center;min-width:46px;height:46px;padding:0;border:0;background:none;color:inherit;font:700 16px/1 Fraunces Text,Georgia,serif;cursor:pointer;text-decoration:none}
 .bar .text{padding:0 12px;text-decoration:underline;text-underline-offset:.2em}
 .bar button:hover:not(:disabled),.bar a:hover{background:#000;color:var(--cream)}
 .bar button:disabled{opacity:.35;cursor:default}
@@ -82,7 +82,7 @@ footer p{margin:0;line-height:2}
 
 @media(max-width:800px){
   [data-slot=home] .stage{height:clamp(340px,66svh,720px)}
-  .fit{font-size:clamp(92px,33vw,200px)}
+
   .two,footer{grid-template-columns:minmax(0,1fr)}
   .bar input{order:9;flex-basis:100%}
   .bar .text{padding:0 8px}
@@ -94,5 +94,5 @@ footer p{margin:0;line-height:2}
 .wait main,.wait header,.wait footer{visibility:hidden}
 .partners{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:40px clamp(24px,4vw,56px)}
 .partners img{display:block;height:88px;max-width:100%;object-fit:contain;object-position:0 50%;margin-bottom:16px}
-.partners h3{font:800 26px/1.1 var(--head);font-stretch:85%;margin:0 0 .3em}
+.partners h3{font:900 26px/1.1 var(--head);margin:0 0 .3em}
 .partners p{margin:0}
