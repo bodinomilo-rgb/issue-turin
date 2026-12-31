@@ -44,9 +44,9 @@ export function blankMagazine(title) {
       g.fillStyle = '#000';
       if (n === 1 || n === 8) {
         g.beginPath(); g.arc(w / 2, h * .8, w * .4, Math.PI, 0); g.fill();
-        g.font = `900 ${w * .13}px "Fraunces Display", serif`;
+        g.font = `900 ${w * .13}px Jost, sans-serif`;
         if (n === 1) { g.fillText('Pantofola', w * .06, w * .19, w * .88);
-          g.font = `700 ${w * .055}px "Fraunces Text", serif`; g.fillText(title + '. Cover to come.', w * .06, h * .94, w * .88); }
+          g.font = `700 ${w * .055}px Jost, sans-serif`; g.fillText(title + '. Cover to come.', w * .06, h * .94, w * .88); }
       }
       return c;
     },

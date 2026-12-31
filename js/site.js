@@ -95,7 +95,7 @@ function fit(k = 1) {
   all.forEach(s => { s.style.fontWeight = Math.round(100 + 800 * k); });
 }
 const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
-document.fonts.load('900 100px "Fraunces Display"', 'Pantofola').finally(() => {
+document.fonts.load('900 100px Jost', 'Pantofola').finally(() => {
   if (still || !h1.clientWidth) fit(); else {
     const t0 = performance.now();
     (function grow(t) { const p = Math.min(1, Math.max(0, t - t0) / 900); fit(1 - (1 - p) ** 4); if (p < 1) requestAnimationFrame(grow); })(t0);
@@ -125,7 +125,7 @@ async function load(issue) {
   const dl = btn('download'); dl.hidden = !issue.url; if (issue.url) dl.href = issue.url;
   $$('[data-picker] button').forEach(b => b.setAttribute('aria-pressed', b.dataset.n === issue.number));
   try {
-    pdf ||= await import('./pdf.js?v=3');
+    pdf ||= await import('./pdf.js?v=4');
     source = issue.url ? await pdf.openPdf(issue.url) : pdf.blankMagazine(title);
   } catch (e) {
     console.error(e);
@@ -136,12 +136,12 @@ async function load(issue) {
   if (isPlain) return showPlain();
   try {
     if (!book) {
-      const { Book } = await import('./book.js?v=5');
+      const { Book } = await import('./book.js?v=6');
       book = new Book(stage, { onChange: status });
       book.onLost = () => showPlain(true);
       book.hero = box.closest('[data-slot]')?.dataset.slot === 'home';
     }
-    await document.fonts.load('900 40px "Fraunces Display"', 'Pantofola');
+    await document.fonts.load('900 40px Jost', 'Pantofola');
     book.spineText = `${S.name}  ${issue.number}  ${issue.title || ''}`;
     await book.open(source);
     $('.load')?.remove();
