@@ -44,7 +44,7 @@ export function slipper(pin) {
   function step() {
     frame = 0;
     if (!svg.clientWidth) return;
-    const to = clamp(-pin.getBoundingClientRect().top / (pin.offsetHeight - act.offsetHeight));
+    const to = clamp((parseFloat(getComputedStyle(act).top) - pin.getBoundingClientRect().top) / (pin.offsetHeight - act.offsetHeight));
     at = at === null || Math.abs(to - at) < .001 ? to : at + (to - at) * .2;                    // softens the steps of a mouse wheel
     draw(at);
     if (at !== to) wake();

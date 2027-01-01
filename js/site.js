@@ -1,4 +1,4 @@
-import { slipper } from './slipper.js?v=2';
+import { slipper } from './slipper.js?v=3';
 // The words, dates and partners come from content.json.
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const make = (tag, text, cls) => { const e = document.createElement(tag); if (text) e.textContent = text; if (cls) e.className = cls; return e; };
