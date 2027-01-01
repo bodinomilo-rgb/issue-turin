@@ -10,7 +10,7 @@ export function slipper(pin) {
 
   // The foot as points, so that it can bend at the ankle
   const lines = [...leg.children].map(path => {
-    const long = path.getTotalLength(), n = Math.ceil(long / 14);
+    const long = path.getTotalLength(), n = Math.ceil(Math.max(24, long / 14));
     return { path, points: Array.from({ length: n + 1 }, (_, i) => path.getPointAtLength(long * i / n)) };
   });
   function bend(angle) {
@@ -29,7 +29,7 @@ export function slipper(pin) {
     // The foot slides back out of the slipper, points its toes, then goes up a little
     const out = part(p, .04, .46), up = part(p, .4, .95);
     const lean = -5 * Math.sin(Math.PI * (out + up) / 2), hop = 70 * Math.sin(Math.PI * out / 2) + 110 * up;
-    bend(.6 * part(p, .22, .62));
+    bend(.45 * part(p, .22, .62));
     leg.setAttribute('transform', `translate(${x} ${y}) scale(${size}) translate(${450 * out} ${-hop}) rotate(${lean} 200 -190)`);
 
     // The slipper stands up on its heel and shrinks to the size of a letter
