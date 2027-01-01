@@ -38,7 +38,7 @@ nav a:hover,nav a[aria-current]{text-decoration:underline;text-decoration-thickn
 .act{padding:clamp(20px,2.4vw,36px) var(--pad)}
 .act h1 svg{display:block;width:100%;overflow:visible;fill:currentColor}
 .leg{display:none;stroke:currentColor;stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
-.leg path{fill:var(--main)}
+.leg path,.shoe .back{fill:var(--main)}
 .pin.live{height:calc(100svh - var(--top,92px) + 120svh)}
 .live .act{position:sticky;top:var(--top,92px);height:calc(100svh - var(--top,92px));overflow:clip;display:flex;flex-direction:column;justify-content:end}
 .live .leg{display:inline}
