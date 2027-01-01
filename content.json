@@ -3,7 +3,7 @@
     "name": "Pantofola",
     "description": "A free art and design magazine from Turin. One theme per issue.",
     "email": "",
-    "instagram": "https://www.instagram.com/issue.turin?evlk=MTM3YWVjZnF4MWk0Ng%3D%3D&utm_source=qr",
+    "instagram": "https://www.instagram.com/pantofola.magazine",
     "tiktok": "",
     "menu": {
       "join": "Join",
@@ -30,7 +30,7 @@
       {
         "number": "01",
         "title": "Day One",
-        "line": "Every day is a new beginning, but today is the first.",
+        "line": "Every day is a new beginning.",
         "release": "2027-02-28",
         "due": "2027-02-05"
       }
@@ -117,5 +117,5 @@
     "creditsTitle": "Credits",
     "credits": "Works in the magazine belong to the people who made them and are credited on their pages. Pantofola can keep them in the issue they were made for.\n\nTypeface: Jost by Owen Earl (indestructible type*), under the SIL Open Font License.\n\nThe 3D book is built with three.js (MIT) and PDF.js by Mozilla (Apache 2.0)."
   },
-  "saved": "2026-12-28T18:07:00.003Z"
+  "saved": "2027-01-01T17:48:43.296Z"
 }
