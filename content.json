@@ -18,7 +18,7 @@
     }
   },
   "home": {
-    "bio": "A free art and design magazine from Turin. One theme per issue.",
+    "bio": "A free art and design magazine from Turin.",
     "themeTitle": "Every day is a new beginning, but today is the first.",
     "themeText": "The theme of Issue 01 is the new beginning. Around fifteen artists each get two pages to answer it.\n\nAround them: an interview on how the magazine began and the spaces that work with us. In English, free to read and download.",
     "joinTitle": "Make two pages about yours.",
@@ -117,5 +117,5 @@
     "creditsTitle": "Credits",
     "credits": "Works in the magazine belong to the people who made them and are credited on their pages. Pantofola can keep them in the issue they were made for.\n\nTypeface: Jost by Owen Earl (indestructible type*), under the SIL Open Font License.\n\nThe 3D book is built with three.js (MIT) and PDF.js by Mozilla (Apache 2.0)."
   },
-  "saved": "2027-01-01T17:50:15.132Z"
+  "saved": "2027-01-01T17:52:15.874Z"
 }
