@@ -12,9 +12,9 @@
       "partners": "Partners"
     },
     "colors": {
-      "red": "#e8331c",
-      "cream": "#ffffff",
-      "black": "#000000"
+      "main": "#012059",
+      "light": "#ffffff",
+      "dark": "#000000"
     }
   },
   "home": {

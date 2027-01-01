@@ -4,21 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pantofola</title>
-<meta name="claude:search" content="Website of Pantofola, a free digital art and design magazine about Turin with one theme per issue. Visitors flip through the magazine as a 3D book, see the countdown to Issue 01 Day One, find out how to make two pages, and contact the magazine as partners. Bold geometric type in black, white and red.">
+<meta name="claude:search" content="Website of Pantofola, a free digital art and design magazine about Turin with one theme per issue. Visitors flip through the magazine as a 3D book, see the countdown to Issue 01 Day One, find out how to make two pages, and contact the magazine as partners. Bold geometric type in blue, black and white.">
 <meta name="description" content="A free art and design magazine from Turin. One theme per issue.">
 <meta property="og:title" content="Pantofola">
 <meta property="og:description" content="A free art and design magazine from Turin, one theme per issue.">
-<meta name="theme-color" content="#e8331c">
-<link rel="icon" href="icon.svg?v=2" type="image/svg+xml">
-<link rel="apple-touch-icon" href="icon-180.png">
-<link rel="stylesheet" href="style.css?v=8">
+<meta name="theme-color" content="#012059">
+<link rel="icon" href="icon.svg?v=3" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png?v=2">
+<link rel="stylesheet" href="style.css?v=9">
 <script>document.documentElement.classList.add("wait");setTimeout(()=>document.documentElement.classList.remove("wait"),2500)</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
 <header>
-  <a class="mark" href="#home"><img src="icon.svg?v=2" alt="" width="72" height="72"><span data-t="site.name">Pantofola</span></a>
+  <a class="mark" href="#home"><img src="icon.svg?v=3" alt="" width="72" height="72"><span data-t="site.name">Pantofola</span></a>
   <nav aria-label="Main">
     <a href="#join" data-t="site.menu.join">Join</a>
     <a href="#issues" data-t="site.menu.issues">Issues</a>
@@ -34,7 +34,7 @@
 
 <!-- HOME -->
 <div class="view" data-view="home">
-  <section class="hero red">
+  <section class="hero deep">
     <div class="words">
       <h1 class="fit" aria-label="Pantofola"><span>Pantofola</span></h1>
       <p class="bio" data-t="home.bio">A free art and design magazine from Turin. One theme per issue.</p>
@@ -42,18 +42,18 @@
     </div>
     <div class="slot" data-slot="home"></div>
   </section>
-  <section class="black count">
+  <section class="pale count">
     <p class="big" data-countdown></p>
     <p><a href="#issues" data-next-title>Issue 01, Day One</a></p>
   </section>
-  <section class="cream two">
+  <section class="pale two">
     <h2 data-t="home.themeTitle">Every day is a new beginning, but today is the first.</h2>
     <div>
       <div data-p="home.themeText"><p>The theme of Issue 01 is the new beginning. Around fifteen artists each get two pages to answer it.</p><p>Around them: an interview on how the magazine began and the spaces that work with us. In English, free to read and download.</p></div>
       <p><a href="#about" data-t="site.menu.about">About</a></p>
     </div>
   </section>
-  <section class="red two">
+  <section class="deep two">
     <h2 data-t="home.joinTitle">Make two pages about yours.</h2>
     <div>
       <div data-p="home.joinText"></div>
@@ -64,8 +64,8 @@
 
 <!-- JOIN -->
 <div class="view" data-view="join">
-  <section class="red title"><h1 data-t="join.title">Every day is a new beginning. Make two pages about yours.</h1></section>
-  <section class="cream two">
+  <section class="deep title"><h1 data-t="join.title">Every day is a new beginning. Make two pages about yours.</h1></section>
+  <section class="pale two">
     <div>
       <h2 data-t="join.rulesTitle">How it works</h2>
       <dl data-list="join.rules"></dl>
@@ -80,7 +80,7 @@
 
 <!-- ISSUES -->
 <div class="view" data-view="issues">
-  <section class="reader red">
+  <section class="reader pale">
     <div class="rhead">
       <h1 data-issue-title>Issue 01, Day One</h1>
       <p data-issue-note></p>
@@ -88,7 +88,7 @@
     <div class="slot" data-slot="issues"></div>
     <p class="picker" data-picker hidden></p>
   </section>
-  <section class="black count">
+  <section class="pale count">
     <p class="big" data-countdown></p>
     <p data-issue-line>Every day is a new beginning, but today is the first.</p>
   </section>
@@ -96,8 +96,8 @@
 
 <!-- ABOUT -->
 <div class="view" data-view="about">
-  <section class="black title"><h1 data-t="about.title">A free art and design magazine from Turin. One theme per issue.</h1></section>
-  <section class="cream two">
+  <section class="deep title"><h1 data-t="about.title">A free art and design magazine from Turin. One theme per issue.</h1></section>
+  <section class="pale two">
     <div>
       <h2 data-t="about.ideaTitle">The idea</h2>
       <div data-p="about.idea"><p>Pantofola is a free art and design magazine about Turin. It is digital and written in English.</p><p>Each issue takes one theme and hands it to the people who make things here: about fifteen of them, two pages each. The rest goes to an interview on how the magazine began and partner spaces.</p><p>The first issue is called Day One. Its theme is the new beginning.</p></div>
@@ -112,12 +112,12 @@
 
 <!-- PARTNERS -->
 <div class="view" data-view="partners">
-  <section class="red title"><h1 data-t="partners.title">Help us make it, without spending money.</h1></section>
-  <section class="black" data-partners hidden>
+  <section class="deep title"><h1 data-t="partners.title">Help us make it, without spending money.</h1></section>
+  <section class="pale" data-partners hidden>
     <h2 data-t="partners.listTitle">Our partners</h2>
     <ul class="partners"></ul>
   </section>
-  <section class="cream two">
+  <section class="pale two">
     <div>
       <h2 data-t="partners.helpTitle">What helps</h2>
       <dl data-list="partners.help"></dl>
@@ -134,15 +134,15 @@
 
 <!-- PRIVACY -->
 <div class="view" data-view="privacy">
-  <section class="black title"><h1 data-t="privacy.title">Privacy and credits</h1></section>
-  <section class="cream two">
+  <section class="deep title"><h1 data-t="privacy.title">Privacy and credits</h1></section>
+  <section class="pale two">
     <div><h2 data-t="privacy.privacyTitle">Privacy</h2><div data-p="privacy.text"></div></div>
     <div><h2 data-t="privacy.creditsTitle">Credits</h2><div data-p="privacy.credits"></div></div>
   </section>
 </div>
 </main>
 
-<footer class="black">
+<footer class="deep">
   <p class="mark" data-t="site.name">Pantofola</p>
   <p><a data-link="email">Email</a><br><a data-link="instagram">Instagram</a><br><a data-link="tiktok">TikTok</a></p>
   <p><a href="#privacy" data-t="privacy.title">Privacy and credits</a></p>
@@ -168,6 +168,6 @@
   </div>
 </template>
 
-<script type="module" src="js/site.js?v=8"></script>
+<script type="module" src="js/site.js?v=9"></script>
 </body>
 </html>

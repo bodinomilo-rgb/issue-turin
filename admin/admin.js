@@ -37,7 +37,7 @@ const TABS = [
     { k: 'site.instagram', label: 'Link Instagram', type: 'url' }, { k: 'site.tiktok', label: 'Link TikTok', type: 'url' }]],
   ['Aspetto', [
     T('site.name', 'Nome del sito'), A('site.description', 'Descrizione per Google'),
-    { k: 'site.colors.red', label: 'Colore principale', type: 'color' }, { k: 'site.colors.cream', label: 'Colore chiaro', type: 'color' }, { k: 'site.colors.black', label: 'Colore scuro', type: 'color' },
+    { k: 'site.colors.main', label: 'Colore principale', type: 'color' }, { k: 'site.colors.light', label: 'Colore chiaro', type: 'color' }, { k: 'site.colors.dark', label: 'Colore scuro', type: 'color' },
     T('site.menu.join', 'Menu: Join'), T('site.menu.issues', 'Menu: Issues'), T('site.menu.about', 'Menu: About'), T('site.menu.partners', 'Menu: Partners')]],
   ['Privacy', [
     T('privacy.title', 'Titolo della pagina'), T('privacy.privacyTitle', 'Titolo privacy'),
