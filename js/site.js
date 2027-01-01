@@ -185,7 +185,7 @@ addEventListener('keydown', e => {
 document.documentElement.classList.add('js');
 function route(e) {
   let v = location.hash.slice(1); if (v === 'main') return;
-  if (!$(`[data-view="${CSS.escape(v)}"]`)) v = 'home';
+  if (!$(`[data-view="${CSS.escape(v)}"]:not([hidden])`)) v = 'home';
   $$('.view').forEach(s => s.classList.toggle('on', s.dataset.view === v));
   $$('nav a').forEach(a => a.hash === '#' + v ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
   document.title = v === 'home' ? S.name : `${S.menu[v] || D.privacy.title} | ${S.name}`;

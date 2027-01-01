@@ -18,14 +18,14 @@ const TABS = [
     { k: 'issues.sample', label: 'Mostra il libro di prova finché non c\'è un PDF vero', type: 'check' }]],
   ['Home', [
     A('home.bio', 'Bio'), T('home.themeTitle', 'Titolo del tema'), A('home.themeText', 'Testo del tema', TOKENS),
-    T('home.joinTitle', 'Titolo invito'), A('home.joinText', 'Testo invito', TOKENS)]],
-  ['Partners', [
+    T('home.joinTitle', 'Titolo invito (nascosto)'), A('home.joinText', 'Testo invito (nascosto)', TOKENS)]],
+  ['Partners (nascosta)', [
     { k: 'partners.list', label: 'Partner', hint: 'Compaiono solo quando ne aggiungi almeno uno. Chiedi il permesso prima di usare nome e logo.', type: 'list', add: 'Aggiungi un partner', name: 'name', blank: { name: '', text: '', link: '', logo: '' }, fields: [
       T('name', 'Nome'), A('text', 'Cosa fanno o cosa offrono'), { k: 'link', label: 'Sito o Instagram', type: 'url' }, { k: 'logo', label: 'Logo', type: 'image' }] },
     T('partners.listTitle', 'Titolo della lista'), T('partners.title', 'Titolo della pagina'),
     T('partners.helpTitle', 'Titolo degli aiuti'), pairs('partners.help', 'Aiuti che cerchi', 'Aggiungi un aiuto'), A('partners.helpNote', 'Nota sotto gli aiuti'),
     T('partners.contactTitle', 'Titolo contatti'), A('partners.contact', 'Testo contatti')]],
-  ['Join', [
+  ['Join (nascosta)', [
     T('join.title', 'Titolo della pagina'), T('join.rulesTitle', 'Titolo delle regole'),
     { ...pairs('join.rules', 'Regole', 'Aggiungi una regola'), hint: TOKENS }, T('join.contactTitle', 'Titolo contatto'), A('join.contact', 'Testo contatto')]],
   ['About', [
