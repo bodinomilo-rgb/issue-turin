@@ -16,8 +16,8 @@ export function slipper(pin) {
   function draw(p) {
     const unit = svg.clientWidth / WIDTH;
     const room = (svg.getBoundingClientRect().top - act.getBoundingClientRect().top) / unit;   // free height above the name
-    const size = Math.max(.3, Math.min(room * .9 / 1000, WIDTH * .94 / 1180));
-    const x = Math.max(WIDTH * .02, (WIDTH - 1180 * size) / 2), y = TOP - 70 * size;           // where the sole rests at the start
+    const size = Math.max(.3, Math.min(room * .9 / 1000, WIDTH / 1410));
+    const x = (WIDTH - 770 * size) / 2, y = TOP - 70 * size;   // the slipper, 770 long, starts in the middle
 
     // The heel lifts, the foot slides back out of the slipper, then goes up a little
     pose(part(p, .02, .3));
