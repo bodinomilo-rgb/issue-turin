@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pantofola</title>
-<meta name="claude:search" content="Website of Pantofola, a free digital art and design magazine about Turin with one theme per issue. Visitors flip through the magazine as a 3D book, see the countdown to Issue 01 Day One, and read about the magazine. Bold geometric type in blue, black and white.">
+<meta name="claude:search" content="Website of Pantofola, a free digital art and design magazine about Turin with one theme per issue. Visitors flip through the magazine as a 3D book, find Issue 01 Day One, and read about the magazine. Bold geometric type in blue, black and white.">
 <meta name="description" content="A free art and design magazine from Turin. One theme per issue.">
 <meta property="og:title" content="Pantofola">
 <meta property="og:description" content="A free art and design magazine from Turin, one theme per issue.">
 <meta name="theme-color" content="#012059">
 <link rel="icon" href="icon.svg?v=5" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-180.png?v=4">
-<link rel="stylesheet" href="style.css?v=15">
+<link rel="stylesheet" href="style.css?v=16">
 <script>document.documentElement.classList.add("wait");setTimeout(()=>document.documentElement.classList.remove("wait"),2500)</script>
 </head>
 <body>
@@ -54,15 +54,11 @@
     </div></div>
     <div class="slot" data-slot="home"></div>
   </section>
-  <section class="pale count">
-    <p class="big" data-countdown></p>
-    <p><a href="#issues" data-next-title>Issue 01, Day One</a></p>
-  </section>
   <section class="pale two">
     <h2 data-t="home.themeTitle">Every day is a new beginning, but today is the first.</h2>
     <div>
       <div data-p="home.themeText"><p>The theme of Issue 01 is the new beginning. Around fifteen artists each get two pages to answer it.</p><p>Around them: an interview on how the magazine began and the spaces that work with us. In English, free to read and download.</p></div>
-      <p><a href="#about" data-t="site.menu.about">About</a></p>
+      <p class="actions" data-issues><a class="btn" href="#issues">Issue 01, Day One</a></p>
     </div>
   </section>
   <section class="deep two" hidden>
@@ -94,15 +90,12 @@
 <div class="view" data-view="issues">
   <section class="reader pale">
     <div class="rhead">
-      <h1 data-issue-title>Issue 01, Day One</h1>
+      <div><h1 data-issue-title>Issue 01, Day One</h1>
+      <p data-issue-line></p></div>
       <p data-issue-note></p>
     </div>
     <div class="slot" data-slot="issues"></div>
     <p class="picker" data-picker hidden></p>
-  </section>
-  <section class="pale count">
-    <p class="big" data-countdown></p>
-    <p data-issue-line>Every day is a new beginning, but today is the first.</p>
   </section>
 </div>
 
@@ -180,6 +173,6 @@
   </div>
 </template>
 
-<script type="module" src="js/site.js?v=18"></script>
+<script type="module" src="js/site.js?v=19"></script>
 </body>
 </html>

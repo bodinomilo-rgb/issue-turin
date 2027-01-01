@@ -12,7 +12,7 @@ const nice = d => new Date(d + 'T12:00:00').toLocaleDateString('en-GB', { day: '
 const web = u => /^https?:\/\//i.test(u || '') ? u : '';
 const nameOf = i => `Issue ${i.number}${i.title ? ', ' + i.title : ''}`;
 
-/* Which issues already have a PDF. The next one without it gets the countdown. */
+/* Which issues already have a PDF. The next one without it is the one coming out. */
 const exists = async url => { try { const r = await fetch(url, { method: 'HEAD', cache: 'no-cache' }); return r.ok && !/html/.test(r.headers.get('content-type') || ''); } catch { return false; } };
 const found = [];
 async function look() {
@@ -50,7 +50,6 @@ $$('[data-t]').forEach(e => rich(e, get(e.dataset.t)));
 $$('[data-p]').forEach(e => e.replaceChildren(...(get(e.dataset.p) || '').split(/\n\s*\n/).filter(t => t.trim()).map(t => rich(make('p'), t.trim()))));
 $$('[data-list]').forEach(e => e.replaceChildren(...(get(e.dataset.list) || []).flatMap(i => [make('dt', i.label), rich(make('dd'), i.text)])));
 $$('[data-link]').forEach(e => link(e, e.dataset.link));
-$$('[data-next-title]').forEach(e => e.textContent = nameOf(focus));
 $('meta[name=description]').content = S.description;
 for (const [k, v] of Object.entries(S.colors || {})) if (/^#[0-9a-f]{6}$/i.test(v)) document.documentElement.style.setProperty('--' + k, v);
 $$('.mark,.hero h1').forEach(e => e.setAttribute('aria-label', S.name));
@@ -66,19 +65,11 @@ $('.partners').replaceChildren(...crew.map(p => {
   return li;
 }));
 
-/* Countdown */
-function tick() {
-  let text = `${focus.title || 'Issue ' + focus.number} is on its way.`;
-  if (!next && found.length) text = `${focus.title || 'Issue ' + focus.number} is out.`;
-  else if (focus.release) {
-    const left = new Date(focus.release + 'T00:00:00+01:00') - Date.now();
-    const m = Math.floor(left / 6e4), d = Math.floor(m / 1440), h = Math.floor(m / 60) % 24;
-    const n = (v, w) => `${v} ${w}${v === 1 ? '' : 's'}`;
-    text = left > 0 ? `${n(d, 'day')}, ${n(h, 'hour')} and ${n(m % 60, 'minute')} to ${focus.title || 'Issue ' + focus.number}.` : `${focus.title || 'Issue ' + focus.number} is nearly here.`;
-  }
-  $$('[data-countdown]').forEach(e => { if (e.textContent !== text) e.textContent = text; });
-}
-tick(); setInterval(tick, 5000);
+/* Home: one button for each issue, the newest first */
+$('[data-issues]').replaceChildren(...[...list].reverse().map(i => {
+  const a = make('a', nameOf(i), 'btn'), f = found.find(x => x.number === i.number);
+  a.href = '#issues'; if (f) a.onclick = () => load(f); return a;
+}));
 document.documentElement.classList.remove('wait');
 
 /* Home: the slipper comes off while you scroll */
