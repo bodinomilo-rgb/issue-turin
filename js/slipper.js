@@ -1,5 +1,5 @@
 // The slipper on Home. Scrolling pulls it off the foot, and it lands as the P of the name.
-// Everything is measured in the units of the logo: the P is 700 tall and starts at 0, 0.
+// Everything is measured in the units of the logo: the P goes from -70 to 700, and the other letters stand on 700 too.
 const WIDTH = 4394, TOP = -100;
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const part = (p, a, b) => { const t = clamp((p - a) / (b - a)); return t < .5 ? 4 * t ** 3 : 1 - (2 - 2 * t) ** 3 / 2; };
@@ -30,8 +30,8 @@ export function slipper(pin) {
     const x0 = x + 350 * size, y0 = y - 268 * size;
     const turn = -90 * (1 - go), a = turn * Math.PI / 180;
     const cx = Math.max(x0 + (268 - x0) * aside, s * (268 * Math.cos(a) - 350 * Math.sin(a)));   // never past the left edge of the name
-    const cy = y0 + (350 - y0) * down - Math.sin(Math.PI * go) * room * .1;
-    shoe.setAttribute('transform', `translate(${cx} ${cy}) rotate(${turn}) scale(${s}) translate(-268 -350)`);
+    const cy = y0 + (280 - y0) * down - Math.sin(Math.PI * go) * room * .1;
+    shoe.setAttribute('transform', `translate(${cx} ${cy}) rotate(${turn}) scale(${s}) translate(-268 -280)`);
   }
 
   function step() {
