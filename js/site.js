@@ -125,7 +125,7 @@ async function load(issue) {
   const dl = btn('download'); dl.hidden = !issue.url; if (issue.url) dl.href = issue.url;
   $$('[data-picker] button').forEach(b => b.setAttribute('aria-pressed', b.dataset.n === issue.number));
   try {
-    pdf ||= await import('./pdf.js?v=4');
+    pdf ||= await import('./pdf.js?v=5');
     source = issue.url ? await pdf.openPdf(issue.url) : pdf.blankMagazine(title);
   } catch (e) {
     console.error(e);
@@ -136,7 +136,7 @@ async function load(issue) {
   if (isPlain) return showPlain();
   try {
     if (!book) {
-      const { Book } = await import('./book.js?v=6');
+      const { Book } = await import('./book.js?v=7');
       book = new Book(stage, { onChange: status });
       book.onLost = () => showPlain(true);
       book.hero = box.closest('[data-slot]')?.dataset.slot === 'home';

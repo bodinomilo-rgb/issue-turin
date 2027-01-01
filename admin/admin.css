@@ -1,5 +1,5 @@
 @font-face{font-family:Jost;src:url(../lib/fonts/jost.woff2) format("woff2");font-weight:100 900;font-display:swap}
-:root{--red:#e8331c;--cream:#f2e6c9;color-scheme:light}
+:root{--red:#e8331c;--cream:#ffffff;color-scheme:light}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 body{margin:0;background:var(--cream);color:#000;font:17px/1.5 Jost,Futura,Arial,sans-serif}
 header{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;padding:10px 16px;background:#000;color:var(--cream)}
@@ -9,13 +9,13 @@ header b{font:900 22px/1 Jost,Futura,Arial,sans-serif;}
 h1,h2{font-family:Jost,Futura,Arial,sans-serif;font-weight:900;line-height:1.05}h1{font-size:34px;margin:0 0 .4em}h2{font-size:22px;margin:1.8em 0 .4em}
 main{max-width:720px;margin:0 auto;padding:24px 16px 64px}
 button,.file{min-height:44px;padding:8px 16px;border:2px solid #000;background:none;color:#000;font:700 16px/1.2 Jost,Futura,Arial,sans-serif;cursor:pointer;border-radius:0}
-button:hover,.file:hover{background:#fff}
+button:hover,.file:hover{background:#e6e6e6}
 button.main{background:var(--red);border-color:var(--red)}button.main:hover{background:#fff;border-color:#fff}
 button:disabled{opacity:.45;cursor:default}
 header button:not(.main){border-color:var(--cream);color:var(--cream)}header button:not(.main):hover{color:#000}
 :focus-visible{outline:3px solid var(--red);outline-offset:2px}
 label{display:block;font-weight:700;margin:18px 0 4px}
-.hint{margin:0 0 6px;font-size:15px;line-height:1.4;color:#4d442f}
+.hint{margin:0 0 6px;font-size:15px;line-height:1.4;color:#444}
 input[type=text],input[type=password],input[type=email],input[type=url],input[type=date],textarea{width:100%;min-height:48px;padding:10px 12px;border:2px solid #000;border-radius:0;background:#fff;color:#000;font:inherit}
 textarea{resize:vertical;field-sizing:content;min-height:90px;display:block}
 input[type=color]{width:72px;height:48px;padding:3px;border:2px solid #000;background:#fff}

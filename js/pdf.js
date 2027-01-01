@@ -40,7 +40,7 @@ export function blankMagazine(title) {
       const c = document.createElement('canvas'), h = Math.round(w / .75);
       c.width = w; c.height = h;
       const g = c.getContext('2d');
-      g.fillStyle = '#f2e6c9'; g.fillRect(0, 0, w, h);
+      g.fillStyle = '#ffffff'; g.fillRect(0, 0, w, h);
       g.fillStyle = '#000';
       if (n === 1 || n === 8) {
         g.beginPath(); g.arc(w / 2, h * .8, w * .4, Math.PI, 0); g.fill();

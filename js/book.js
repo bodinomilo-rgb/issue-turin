@@ -69,7 +69,7 @@ export class Book {
   }
 
   build(cover) {
-    const paper = this.paper = new THREE.Color('#fbf8f0');
+    const paper = this.paper = new THREE.Color('#fcfcfc');
     const sheet = () => {
       const g = new THREE.BufferGeometry(), n = (NS + 1) * (NY + 1);
       g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(n * 3), 3).setUsage(THREE.DynamicDrawUsage));
@@ -97,7 +97,7 @@ export class Book {
     // Paper edges of the two piles
     const ec = document.createElement('canvas'); ec.width = 4; ec.height = 128;
     const e = ec.getContext('2d');
-    for (let y = 0; y < 128; y++) { e.fillStyle = ['#efe9da', '#d9d1bd', '#f7f2e6', '#cbc2ac'][(y * 7 + (y >> 3)) % 4]; e.fillRect(0, y, 4, 1); }
+    for (let y = 0; y < 128; y++) { e.fillStyle = ['#ededed', '#d6d6d6', '#f7f7f7', '#c6c6c6'][(y * 7 + (y >> 3)) % 4]; e.fillRect(0, y, 4, 1); }
     const et = new THREE.CanvasTexture(ec); et.colorSpace = THREE.SRGBColorSpace;
     this.piles = [1, -1].map(dir => {
       const g = new THREE.BufferGeometry(), n = (NS + 1) * 4 + 4;
@@ -116,7 +116,7 @@ export class Book {
     const sc = document.createElement('canvas'); sc.width = 64; sc.height = 1400;
     const s = sc.getContext('2d');
     s.fillStyle = `rgb(${px[0]},${px[1]},${px[2]})`; s.fillRect(0, 0, 64, 1400);
-    s.fillStyle = px[0] * .3 + px[1] * .59 + px[2] * .11 > 110 ? '#000' : '#f2e6c9';
+    s.fillStyle = px[0] * .3 + px[1] * .59 + px[2] * .11 > 110 ? '#000' : '#ffffff';
     s.translate(32, 60); s.rotate(Math.PI / 2); s.textBaseline = 'middle';
     s.font = '900 40px Jost, sans-serif'; s.fillText(this.spineText || 'Pantofola', 0, 2);
     const st = new THREE.CanvasTexture(sc); st.colorSpace = THREE.SRGBColorSpace; st.anisotropy = 8;
