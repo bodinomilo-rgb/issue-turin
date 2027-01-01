@@ -1,3 +1,4 @@
+import { slipper } from './slipper.js';
 // The words, dates and partners come from content.json.
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const make = (tag, text, cls) => { const e = document.createElement(tag); if (text) e.textContent = text; if (cls) e.className = cls; return e; };
@@ -52,8 +53,7 @@ $$('[data-link]').forEach(e => link(e, e.dataset.link));
 $$('[data-next-title]').forEach(e => e.textContent = nameOf(focus));
 $('meta[name=description]').content = S.description;
 for (const [k, v] of Object.entries(S.colors || {})) if (/^#[0-9a-f]{6}$/i.test(v)) document.documentElement.style.setProperty('--' + k, v);
-$('.fit').setAttribute('aria-label', D.home.headline.replace(/\s+/g, ' '));
-$('.fit').replaceChildren(...D.home.headline.split('\n').filter(t => t.trim()).map(t => { const s = make('span', t.trim()); s.setAttribute('aria-hidden', 'true'); return s; }));
+$$('.mark,.hero h1').forEach(e => e.setAttribute('aria-label', S.name));
 
 /* Partners */
 const crew = (D.partners.list || []).filter(p => p.name);
@@ -81,28 +81,11 @@ function tick() {
 tick(); setInterval(tick, 5000);
 document.documentElement.classList.remove('wait');
 
-/* Headline: every line is as wide as the page. It opens thin and grows to full weight */
-const h1 = $('.fit');
-function fit(k = 1) {
-  const room = h1.clientWidth; if (!room) return;
-  const all = [...h1.children], row = getComputedStyle(h1).display === 'flex';   // on a computer: one line across the page
-  h1.style.fontSize = ''; all.forEach(s => { s.style.fontSize = ''; s.style.flex = 'none'; s.style.fontWeight = 900; });
-  const px = parseFloat(getComputedStyle(h1).fontSize), most = innerWidth * .4;
-  if (row) {
-    const wide = all.reduce((n, s) => n + s.offsetWidth, parseFloat(getComputedStyle(h1).columnGap) * (all.length - 1));
-    h1.style.fontSize = Math.min(most, px * room / wide * .995) + 'px';
-  } else for (const s of all) s.style.fontSize = Math.min(most, px * room / s.offsetWidth * .995) + 'px';
-  all.forEach(s => { s.style.fontWeight = Math.round(100 + 800 * k); });
-}
+/* Home: the slipper comes off while you scroll */
 const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
-document.fonts.load('900 100px Jost', 'Pantofola').finally(() => {
-  if (still || !h1.clientWidth) fit(); else {
-    const t0 = performance.now();
-    (function grow(t) { const p = Math.min(1, Math.max(0, t - t0) / 900); fit(1 - (1 - p) ** 4); if (p < 1) requestAnimationFrame(grow); })(t0);
-  }
-  let w = h1.clientWidth;
-  new ResizeObserver(() => { if (h1.clientWidth !== w) { w = h1.clientWidth; fit(); } }).observe(h1);
-});
+const head = $('header'), space = () => document.documentElement.style.setProperty('--top', head.offsetHeight + 'px');
+space(); new ResizeObserver(space).observe(head);
+if (!still) slipper($('.pin'));
 
 /* The reader */
 document.body.append($('#book-ui').content.cloneNode(true));
@@ -208,7 +191,6 @@ function route(e) {
   document.title = v === 'home' ? S.name : `${S.menu[v] || D.privacy.title} | ${S.name}`;
   const slot = $(`[data-slot="${v}"]`);
   if (slot && box.parentNode !== slot) { box.classList.remove('max'); slot.append(box); if (book) { book.hero = v === 'home'; book.setZoom(1); book.resize(); } }
-  if (v === 'home') fit();
   if (e) { scrollTo(0, 0); $('main').focus({ preventScroll: true }); }
 }
 addEventListener('hashchange', route); route();

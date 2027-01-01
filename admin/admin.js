@@ -17,7 +17,6 @@ const TABS = [
       T('title', 'Titolo'), T('line', 'Frase'), { k: 'due', label: 'Consegna pagine degli autori', type: 'date' }, { k: 'release', label: 'Data di uscita', type: 'date' }, { type: 'pdf', label: 'PDF della rivista' }] },
     { k: 'issues.sample', label: 'Mostra il libro di prova finché non c\'è un PDF vero', type: 'check' }]],
   ['Home', [
-    A('home.headline', 'Titolo grande', 'Ogni riga si ingrandisce fino a riempire lo spazio. Meglio parole corte.'),
     A('home.bio', 'Bio'), T('home.themeTitle', 'Titolo del tema'), A('home.themeText', 'Testo del tema', TOKENS),
     T('home.joinTitle', 'Titolo invito'), A('home.joinText', 'Testo invito', TOKENS)]],
   ['Partners', [
